@@ -1,0 +1,20 @@
+# Secretos
+backend/.env
+.env
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/app/data/cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Material de marca pesado (no versionar)
+ManualFacimex.pdf
+
+# Artefactos de compilación
+*.tsbuildinfo

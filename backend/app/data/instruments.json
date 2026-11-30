@@ -1,0 +1,129 @@
+{
+  "as_of": "2026-11-30",
+  "readme": "Términos por instrumento. Flujos por 100 VN originales. 'verified': false = términos estimados que hay que contrastar con el prospecto o sincronizar con Docta (python -m app.scripts.sync_docta). Valores finales de LECAP/BONCAP y CER base verificados con la calculadora de Docta el 30/11/2026. Campos: family FIXED|CER|DL; day_count ACT/365|ACT/360|30/360; settlement_days 0|1|2; redemption = valor final por 100 VN (cero cupón capitalizable); cer_base = CER de la fecha base (emisión − 10 hábiles); price_quote_per = la cotización es por cada N VN.",
+  "instruments": [
+    {
+      "ticker": "T15E7", "family": "FIXED", "kind": "BONCAP", "name": "BONCAP vto. 15/01/2027",
+      "issue_date": "2025-01-15", "maturity": "2027-01-15", "redemption": 161.103773,
+      "day_count": "ACT/365", "settlement_days": 1, "verified": true,
+      "source": "Docta (calculadora)", "notes": "Valor final 161,103773 por 100 VN, deducido de la TNA de la calculadora de Docta (30/11/2026). Fecha de emisión estimada: solo afecta el valor técnico."
+    },
+    {
+      "ticker": "S29E7", "family": "FIXED", "kind": "LECAP", "name": "LECAP vto. 29/01/2027",
+      "issue_date": "2026-07-31", "maturity": "2027-01-29", "redemption": 111.684903,
+      "day_count": "ACT/365", "settlement_days": 1, "verified": true,
+      "source": "Docta (calculadora)", "notes": "Valor final 111,684903 por 100 VN, deducido de la TNA de la calculadora de Docta (30/11/2026). Fecha de emisión estimada: solo afecta el valor técnico."
+    },
+    {
+      "ticker": "S26F7", "family": "FIXED", "kind": "LECAP", "name": "LECAP vto. 26/02/2027",
+      "issue_date": "2026-08-31", "maturity": "2027-02-26", "redemption": 108.36762,
+      "day_count": "ACT/365", "settlement_days": 1, "verified": true,
+      "source": "Docta (calculadora)", "notes": "Valor final 108,36762 por 100 VN, deducido de la TNA de la calculadora de Docta (30/11/2026). Fecha de emisión estimada: solo afecta el valor técnico."
+    },
+    {
+      "ticker": "T30A7", "family": "FIXED", "kind": "BONCAP", "name": "BONCAP vto. 30/04/2027",
+      "issue_date": "2026-01-30", "maturity": "2027-04-30", "redemption": 157.3402,
+      "day_count": "ACT/365", "settlement_days": 1, "verified": true,
+      "source": "Docta (calculadora)", "notes": "Valor final 157,3402 por 100 VN, deducido de la TNA de la calculadora de Docta (30/11/2026). Fecha de emisión estimada: solo afecta el valor técnico."
+    },
+    {
+      "ticker": "T31Y7", "family": "FIXED", "kind": "BONCAP", "name": "BONCAP vto. 31/05/2027",
+      "issue_date": "2026-03-31", "maturity": "2027-05-31", "redemption": 151.563,
+      "day_count": "ACT/365", "settlement_days": 1, "verified": true,
+      "source": "Docta (calculadora)", "notes": "Valor final 151,563 por 100 VN, deducido de la TNA de la calculadora de Docta (30/11/2026). Fecha de emisión estimada: solo afecta el valor técnico."
+    },
+    {
+      "ticker": "T30J7", "family": "FIXED", "kind": "BONCAP", "name": "BONCAP vto. 30/06/2027",
+      "issue_date": "2025-06-30", "maturity": "2027-06-30", "redemption": 156.037291,
+      "day_count": "ACT/365", "settlement_days": 1, "verified": true,
+      "source": "Docta (calculadora)", "notes": "Valor final 156,037291 por 100 VN, deducido de la TNA de la calculadora de Docta (30/11/2026). Fecha de emisión estimada: solo afecta el valor técnico."
+    },
+    {
+      "ticker": "TY30P", "family": "FIXED", "kind": "BONTE", "name": "BONTE 29,5% vto. 30/05/2030",
+      "issue_date": "2025-05-30", "maturity": "2030-05-30",
+      "coupon_rate": 0.295, "coupon_frequency": 2, "day_count": "30/360",
+      "settlement_days": 1, "verified": true,
+      "source": "Docta (flujos)", "notes": "Cupón 29,5% semestral (30/360) con amortización al vencimiento el 30/05/2030, confirmado con los flujos de Docta. La imagen de referencia mostraba 31/05/2027."
+    },
+    {
+      "ticker": "TZXD6", "family": "CER", "kind": "BONCER", "name": "BONCER cero cupón vto. 15/12/2026",
+      "issue_date": "2024-03-15", "maturity": "2026-12-15", "cer_base": 271.04755550913,
+      "day_count": "ACT/365", "settlement_days": 1, "cer_lag_bd": 10, "verified": true,
+      "source": "Docta (calculadora y flujos)", "notes": "CER base (cer_issue_date) tomado de la calculadora de Docta (30/11/2026). Flujos confirmados con Docta."
+    },
+    {
+      "ticker": "TZX27", "family": "CER", "kind": "BONCER", "name": "BONCER cero cupón vto. 30/06/2027",
+      "issue_date": "2024-03-15", "maturity": "2027-06-30", "cer_base": 200.38801458912,
+      "day_count": "ACT/365", "settlement_days": 1, "cer_lag_bd": 10, "verified": true,
+      "source": "Docta (calculadora y flujos)", "notes": "CER base (cer_issue_date) tomado de la calculadora de Docta (30/11/2026). Flujos confirmados con Docta."
+    },
+    {
+      "ticker": "TZXD7", "family": "CER", "kind": "BONCER", "name": "BONCER cero cupón vto. 15/12/2027",
+      "issue_date": "2024-11-29", "maturity": "2027-12-15", "cer_base": 271.04755550913,
+      "day_count": "ACT/365", "settlement_days": 1, "cer_lag_bd": 10, "verified": true,
+      "source": "Docta (calculadora y flujos)", "notes": "CER base (cer_issue_date) tomado de la calculadora de Docta (30/11/2026). Flujos confirmados con Docta."
+    },
+    {
+      "ticker": "TZX28", "family": "CER", "kind": "BONCER", "name": "BONCER cero cupón vto. 30/06/2028",
+      "issue_date": "2024-06-28", "maturity": "2028-06-30", "cer_base": 200.38801458912,
+      "day_count": "ACT/365", "settlement_days": 1, "cer_lag_bd": 10, "verified": true,
+      "source": "Docta (calculadora y flujos)", "notes": "CER base (cer_issue_date) tomado de la calculadora de Docta (30/11/2026). Flujos confirmados con Docta."
+    },
+    {
+      "ticker": "TX28", "family": "CER", "kind": "BONCER", "name": "BONCER 2,25% vto. 09/11/2028",
+      "issue_date": "2020-11-09", "maturity": "2028-11-09", "cer_base": 22.54395108959,
+      "coupon_rate": 0.0225, "coupon_frequency": 2, "day_count": "30/360",
+      "amortizations": [
+        {"date": "2024-05-09", "pct": 10}, {"date": "2024-11-09", "pct": 10},
+        {"date": "2025-05-09", "pct": 10}, {"date": "2025-11-09", "pct": 10},
+        {"date": "2026-05-09", "pct": 10}, {"date": "2026-11-09", "pct": 10},
+        {"date": "2027-05-09", "pct": 10}, {"date": "2027-11-09", "pct": 10},
+        {"date": "2028-05-09", "pct": 10}, {"date": "2028-11-09", "pct": 10}
+      ],
+      "settlement_days": 1, "cer_lag_bd": 10, "verified": true,
+      "source": "Docta (calculadora)", "notes": "CER base de la calculadora de Docta (30/11/2026). Cupón real 2,25% (30/360) sobre saldo residual y 10 amortizaciones del 10%: el valor técnico coincide con el de la calculadora de Docta. El endpoint de flujos de Docta calcula el interés sobre el 100% del VN y no se usa."
+    },
+    {
+      "ticker": "D15E7", "family": "DL", "kind": "LETRA DL", "name": "Letra dollar linked vto. 15/01/2027",
+      "issue_date": "2026-07-15", "maturity": "2027-01-15",
+      "day_count": "ACT/365", "settlement_days": 1, "fx_lag_bd": 3, "price_quote_per": 100, "verified": false,
+      "source": "Imagen de referencia", "notes": "Paga VN × A3500 (3 hábiles antes del vencimiento). Fecha de emisión estimada."
+    },
+    {
+      "ticker": "D29E7", "family": "DL", "kind": "LETRA DL", "name": "Letra dollar linked vto. 29/01/2027",
+      "issue_date": "2026-07-31", "maturity": "2027-01-29",
+      "day_count": "ACT/365", "settlement_days": 1, "fx_lag_bd": 3, "price_quote_per": 100, "verified": false,
+      "source": "Imagen de referencia", "notes": "Fecha de emisión estimada."
+    },
+    {
+      "ticker": "D31M7", "family": "DL", "kind": "LETRA DL", "name": "Letra dollar linked vto. 31/03/2027",
+      "issue_date": "2026-09-30", "maturity": "2027-03-31",
+      "day_count": "ACT/365", "settlement_days": 1, "fx_lag_bd": 3, "price_quote_per": 100, "verified": false,
+      "source": "Imagen de referencia", "notes": "Fecha de emisión estimada."
+    },
+    {
+      "ticker": "D10Y7", "family": "DL", "kind": "LETRA DL", "name": "Letra dollar linked vto. 10/05/2027",
+      "issue_date": "2026-11-10", "maturity": "2027-05-10",
+      "day_count": "ACT/365", "settlement_days": 1, "fx_lag_bd": 3, "price_quote_per": 100, "verified": false,
+      "source": "Imagen de referencia", "notes": "Fecha de emisión estimada."
+    },
+    {
+      "ticker": "TZV27", "family": "DL", "kind": "BONO DL", "name": "BONTE dollar linked cero cupón vto. 30/06/2027",
+      "issue_date": "2025-06-30", "maturity": "2027-06-30",
+      "day_count": "ACT/365", "settlement_days": 1, "fx_lag_bd": 3, "price_quote_per": 100, "verified": false,
+      "source": "Imagen de referencia", "notes": "Fecha de emisión estimada."
+    },
+    {
+      "ticker": "TZV28", "family": "DL", "kind": "BONO DL", "name": "BONTE dollar linked cero cupón vto. 30/06/2028",
+      "issue_date": "2025-06-30", "maturity": "2028-06-30",
+      "day_count": "ACT/365", "settlement_days": 1, "fx_lag_bd": 3, "price_quote_per": 100, "verified": false,
+      "source": "Imagen de referencia", "notes": "Fecha de emisión estimada."
+    },
+    {
+      "ticker": "TZVD8", "family": "DL", "kind": "BONO DL", "name": "BONTE dollar linked cero cupón vto. 15/12/2028",
+      "issue_date": "2025-12-15", "maturity": "2028-12-15",
+      "day_count": "ACT/365", "settlement_days": 1, "fx_lag_bd": 3, "price_quote_per": 100, "verified": false,
+      "source": "Imagen de referencia", "notes": "Fecha de emisión estimada."
+    }
+  ]
+}

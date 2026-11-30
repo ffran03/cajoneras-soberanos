@@ -1,0 +1,140 @@
+/* Tokens de diseño — Manual de marca Facimex 2022.
+ * Paleta institucional: azul #07205d y celeste #0ca6ff (+ grises de soporte).
+ * Tipografía: Montserrat (medium texto, bold subtítulos, black títulos).
+ * Series de gráficos validadas para daltonismo (dataviz validate_palette.js, all-pairs):
+ *   claro  compra #0a8ae0 · venta #e8702a · ajustado #c43c8c  (sup. #ffffff)
+ *   oscuro compra #3aa3f2 · venta #e8702a · ajustado #e05aa6  (sup. #0e1830)
+ */
+:root {
+  color-scheme: light;
+  --brand-navy: #07205d;
+  --brand-celeste: #0ca6ff;
+  --brand-gradient: linear-gradient(90deg, #0ca6ff 0%, #07205d 100%);
+
+  --page: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #f5f7fb;
+  --surface-hover: #edf3fd;
+  --ink: #07205d;
+  --ink-2: #4f5b73;
+  --ink-3: #7a8499;
+  --line: #e1e6ee;
+  --line-strong: #c3ccda;
+  --band: #07205d;
+  --band-ink: #ffffff;
+  --band-ink-2: rgba(255, 255, 255, 0.72);
+  --focus: #0ca6ff;
+  --header-bg: #ffffff;
+  --header-ink: #07205d;
+
+  --compra: #0a8ae0;
+  --venta: #e8702a;
+  --ajustado: #c43c8c;
+  --compra-wash: rgba(10, 138, 224, 0.16);
+  --venta-wash: rgba(232, 112, 42, 0.16);
+  --fit: #07205d;
+  --fit-wash: rgba(7, 32, 93, 0.07);
+  --stem: #aab5c8;
+
+  --fam-fixed: #0c6fd0;
+  --fam-cer: #7a4fd6;
+  --fam-dl: #0f9e8a;
+
+  --ok: #0a8a3a;
+  --warn-bg: #fff4dc;
+  --warn-ink: #7a4a00;
+  --warn-line: #f2c56b;
+  --danger: #c62f30;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --shadow-pop: 0 12px 40px rgba(7, 32, 93, 0.18);
+
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-xs: 11.5px;
+  --fs-s: 12.5px;
+  --fs-m: 14px;
+  --fs-l: 16px;
+  --fs-xl: 20px;
+  --fs-xxl: 26px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #050d1f;
+  --surface: #0b1630;
+  --surface-2: #0f1c3a;
+  --surface-hover: #142449;
+  --ink: #e9eefa;
+  --ink-2: #a6b2cd;
+  --ink-3: #7584a6;
+  --line: #1b2846;
+  --line-strong: #2d3c60;
+  --band: #10296a;
+  --band-ink: #ffffff;
+  --band-ink-2: rgba(255, 255, 255, 0.7);
+  --focus: #3db8ff;
+  --header-bg: #07205d;
+  --header-ink: #ffffff;
+
+  --compra: #3aa3f2;
+  --venta: #e8702a;
+  --ajustado: #e05aa6;
+  --compra-wash: rgba(58, 163, 242, 0.2);
+  --venta-wash: rgba(232, 112, 42, 0.2);
+  --fit: #c9d6f2;
+  --fit-wash: rgba(201, 214, 242, 0.08);
+  --stem: #3a4a70;
+
+  --fam-fixed: #3aa3f2;
+  --fam-cer: #9a82f0;
+  --fam-dl: #22b39d;
+
+  --ok: #4cc77a;
+  --warn-bg: #3a2a08;
+  --warn-ink: #ffd88a;
+  --warn-line: #7a5a14;
+  --danger: #ff6b6c;
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #050d1f;
+    --surface: #0b1630;
+    --surface-2: #0f1c3a;
+    --surface-hover: #142449;
+    --ink: #e9eefa;
+    --ink-2: #a6b2cd;
+    --ink-3: #7584a6;
+    --line: #1b2846;
+    --line-strong: #2d3c60;
+    --band: #10296a;
+    --focus: #3db8ff;
+    --header-bg: #07205d;
+    --header-ink: #ffffff;
+    --compra: #3aa3f2;
+    --ajustado: #e05aa6;
+    --compra-wash: rgba(58, 163, 242, 0.2);
+    --venta-wash: rgba(232, 112, 42, 0.2);
+    --fit: #c9d6f2;
+    --fit-wash: rgba(201, 214, 242, 0.08);
+    --stem: #3a4a70;
+    --fam-fixed: #3aa3f2;
+    --fam-cer: #9a82f0;
+    --fam-dl: #22b39d;
+    --ok: #4cc77a;
+    --warn-bg: #3a2a08;
+    --warn-ink: #ffd88a;
+    --warn-line: #7a5a14;
+    --danger: #ff6b6c;
+  }
+}

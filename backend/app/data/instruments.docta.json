@@ -1,0 +1,353 @@
+{
+ "instruments": {
+  "S26F7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:23.289091+00:00",
+   "subasset_class": "FIXED_RATE",
+   "flows": [
+    {
+     "date": "2027-02-26",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "S29E7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:23.414352+00:00",
+   "subasset_class": "FIXED_RATE",
+   "flows": [
+    {
+     "date": "2027-01-29",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "T15E7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:23.545677+00:00",
+   "subasset_class": "FIXED_RATE",
+   "flows": [
+    {
+     "date": "2027-01-15",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "T30A7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:23.672360+00:00",
+   "subasset_class": "FIXED_RATE",
+   "flows": [
+    {
+     "date": "2027-04-30",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "T30J7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:23.796312+00:00",
+   "subasset_class": "FIXED_RATE",
+   "flows": [
+    {
+     "date": "2027-06-30",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "T31Y7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:23.924274+00:00",
+   "subasset_class": "FIXED_RATE",
+   "flows": [
+    {
+     "date": "2027-05-31",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "TX28": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:24.053821+00:00",
+   "subasset_class": "CER",
+   "flows": [
+    {
+     "date": "2021-05-10",
+     "interest": 1.5287671232876712,
+     "amortization": 0.0
+    },
+    {
+     "date": "2021-11-09",
+     "interest": 1.128082191780822,
+     "amortization": 0.0
+    },
+    {
+     "date": "2022-05-09",
+     "interest": 1.1157534246575342,
+     "amortization": 0.0
+    },
+    {
+     "date": "2022-11-09",
+     "interest": 1.1342465753424658,
+     "amortization": 0.0
+    },
+    {
+     "date": "2023-05-09",
+     "interest": 1.1157534246575342,
+     "amortization": 0.0
+    },
+    {
+     "date": "2023-11-09",
+     "interest": 1.1342465753424658,
+     "amortization": 0.0
+    },
+    {
+     "date": "2024-05-09",
+     "interest": 1.121917808219178,
+     "amortization": 10.0
+    },
+    {
+     "date": "2024-11-11",
+     "interest": 1.1465753424657534,
+     "amortization": 10.0
+    },
+    {
+     "date": "2025-05-09",
+     "interest": 1.1034246575342466,
+     "amortization": 10.0
+    },
+    {
+     "date": "2025-11-10",
+     "interest": 1.1404109589041096,
+     "amortization": 10.0
+    },
+    {
+     "date": "2026-05-11",
+     "interest": 1.121917808219178,
+     "amortization": 10.0
+    },
+    {
+     "date": "2026-11-09",
+     "interest": 1.121917808219178,
+     "amortization": 10.0
+    },
+    {
+     "date": "2027-05-10",
+     "interest": 1.121917808219178,
+     "amortization": 10.0
+    },
+    {
+     "date": "2027-11-09",
+     "interest": 1.128082191780822,
+     "amortization": 10.0
+    },
+    {
+     "date": "2028-05-09",
+     "interest": 1.121917808219178,
+     "amortization": 10.0
+    },
+    {
+     "date": "2028-11-09",
+     "interest": 1.1342465753424658,
+     "amortization": 10.0
+    }
+   ]
+  },
+  "TY30P": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:24.178791+00:00",
+   "subasset_class": "FIXED_RATE",
+   "flows": [
+    {
+     "date": "2025-12-01",
+     "interest": 14.504166666666666,
+     "amortization": 0.0
+    },
+    {
+     "date": "2026-06-01",
+     "interest": 14.75,
+     "amortization": 0.0
+    },
+    {
+     "date": "2026-11-30",
+     "interest": 14.668055555555556,
+     "amortization": 0.0
+    },
+    {
+     "date": "2027-05-31",
+     "interest": 14.75,
+     "amortization": 0.0
+    },
+    {
+     "date": "2027-11-30",
+     "interest": 14.75,
+     "amortization": 0.0
+    },
+    {
+     "date": "2028-05-30",
+     "interest": 14.75,
+     "amortization": 0.0
+    },
+    {
+     "date": "2028-11-30",
+     "interest": 14.75,
+     "amortization": 0.0
+    },
+    {
+     "date": "2029-05-30",
+     "interest": 14.75,
+     "amortization": 0.0
+    },
+    {
+     "date": "2029-11-30",
+     "interest": 14.75,
+     "amortization": 0.0
+    },
+    {
+     "date": "2030-05-30",
+     "interest": 14.75,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "TZX27": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:24.355134+00:00",
+   "subasset_class": "CER",
+   "flows": [
+    {
+     "date": "2027-06-30",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "TZX28": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:24.528795+00:00",
+   "subasset_class": "CER",
+   "flows": [
+    {
+     "date": "2028-06-30",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "TZXD6": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:24.705420+00:00",
+   "subasset_class": "CER",
+   "flows": [
+    {
+     "date": "2026-12-15",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "TZXD7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:11:24.936537+00:00",
+   "subasset_class": "CER",
+   "flows": [
+    {
+     "date": "2027-12-15",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "D10Y7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:45:40.700601+00:00",
+   "subasset_class": "DOLLAR_LINKED",
+   "flows": [
+    {
+     "date": "2027-05-10",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "D15E7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:45:40.879365+00:00",
+   "subasset_class": "DOLLAR_LINKED",
+   "flows": [
+    {
+     "date": "2027-01-15",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "D29E7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:45:41.157040+00:00",
+   "subasset_class": "DOLLAR_LINKED",
+   "flows": [
+    {
+     "date": "2027-01-29",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "D31M7": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:45:41.374920+00:00",
+   "subasset_class": "DOLLAR_LINKED",
+   "flows": [
+    {
+     "date": "2027-03-31",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "TZV27": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:45:41.549133+00:00",
+   "subasset_class": "DOLLAR_LINKED",
+   "flows": [
+    {
+     "date": "2027-06-30",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "TZV28": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:45:41.720582+00:00",
+   "subasset_class": "DOLLAR_LINKED",
+   "flows": [
+    {
+     "date": "2028-06-30",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  },
+  "TZVD8": {
+   "source": "Docta cashflow",
+   "synced_at": "2026-11-30T11:45:41.895968+00:00",
+   "subasset_class": "DOLLAR_LINKED",
+   "flows": [
+    {
+     "date": "2028-12-15",
+     "interest": 0.0,
+     "amortization": 100.0
+    }
+   ]
+  }
+ },
+ "synced_at": "2026-11-30T11:45:41.895988+00:00"
+}

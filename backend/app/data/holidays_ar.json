@@ -1,0 +1,5 @@
+{
+  "readme": "Correcciones al calendario por regla (app/finance/calendar_ar.py). 'add': días sin operatoria que no siguen la regla (días no laborables con fines turísticos, cierres de BYMA). 'remove': fechas que la regla marca como feriado pero sí operan. Fechas ISO. Verificar contra el calendario oficial de BYMA.",
+  "add": [],
+  "remove": []
+}
