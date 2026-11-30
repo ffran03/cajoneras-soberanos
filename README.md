@@ -57,6 +57,20 @@ Sin configurar nada, la app arranca con **puntas simuladas** (con la leyenda "SI
 
 Si faltan las credenciales de la fuente elegida, la app sigue funcionando con puntas simuladas y explica qué falta en el aviso.
 
+### Usarla online, con solo un link (Render)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ffran03/cajoneras-soberanos)
+
+1. Tocá el botón y entrá a Render con tu cuenta de GitHub. El plan es gratuito.
+2. Render lee `render.yaml` y te pide cinco valores: `IOL_USERNAME`, `IOL_PASSWORD`, `DOCTA_CLIENT_ID`, `DOCTA_CLIENT_SECRET` y `ACCESS_KEY`. Copialos de tu `backend/.env`. La `ACCESS_KEY` es la clave del link: solo letras y números.
+3. Confirmá la creación. La primera vez tarda unos minutos en construirse.
+4. Abrí `https://<nombre-del-servicio>.onrender.com/?clave=<ACCESS_KEY>`. El navegador recuerda la clave, así que después alcanza con la dirección sin `?clave=`.
+
+Cosas a tener en cuenta del plan gratuito:
+- Si nadie la usa por 15 minutos se duerme, y la primera carga tarda cerca de un minuto.
+- Al despertar pide las puntas una vez. Después, solo con el botón.
+- Cada cambio que se sube a GitHub se publica solo (`autoDeployTrigger: commit`).
+
 ### Usarla desde otra compu
 
 **Misma red (Wi-Fi o cable):** arrancala con `.\iniciar.ps1 -Red` (o `./iniciar.sh --red`). El script muestra la dirección, por ejemplo `http://192.168.1.3:8000`, que se abre desde el navegador de cualquier compu de la red. La app no tiene usuario ni contraseña: usá `-Red` solo en redes de confianza.
@@ -72,8 +86,9 @@ Si faltan las credenciales de la fuente elegida, la app sigue funcionando con pu
 
 ### Actualizar puntas
 
-- **Automático:** el backend consulta la fuente cada `REFRESH_SECONDS` (10 s), pero **solo en horario de mercado** (`MARKET_HOURS`, 10:30–17:05, días hábiles). Fuera de horario la cabecera muestra "Mercado cerrado · último dato".
-- **Manual:** el botón **Actualizar puntas** consulta la fuente en el momento, también con el mercado cerrado, y espera la respuesta.
+- **Manual (por defecto, `REFRESH_SECONDS=0`):** las puntas se piden solo al arrancar y con el botón **Actualizar puntas**, que consulta la fuente en el momento (también con el mercado cerrado) y espera la respuesta. La cabecera muestra "Puntas del hh:mm:ss".
+- **Automático (`REFRESH_SECONDS` > 0):** el backend consulta cada N segundos, **solo en horario de mercado** (`MARKET_HOURS`, 10:30–17:05, días hábiles).
+- **Clave de acceso (`ACCESS_KEY`):** si está definida, la app solo abre con el link `?clave=...`, y el navegador la recuerda con una cookie.
 - **Contador:** con IOL, el pie de página muestra las llamadas del mes contra las 25.000 que IOL bonifica según su página de tarifas.
 
 ### Desarrollo (con recarga en caliente)
@@ -95,7 +110,7 @@ npm run dev        # http://localhost:5173
 
 ```bash
 cd backend
-.venv/Scripts/python -m pytest -q        # 84 tests
+.venv/Scripts/python -m pytest -q        # 86 tests
 cd ../frontend && npm run typecheck
 ```
 

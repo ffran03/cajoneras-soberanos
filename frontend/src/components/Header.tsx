@@ -22,9 +22,16 @@ const INTERVALS = [5, 10, 30, 60];
 export function Header(p: Props) {
   const feed = p.snapshot?.feed;
   const sourceName = feed ? (feed.simulated ? "SIMULADO" : feed.label) : "Conectando";
+  const manual = !!feed?.manual;
   const closed = !!feed && !feed.simulated && feed.market_open === false && !p.stale;
-  const stateClass = p.stale ? "status--stale" : closed ? "status--closed" : "status--live";
-  const stateText = p.stale ? "Datos desactualizados" : closed ? "Mercado cerrado · último dato" : "Actualizado";
+  const stateClass = p.stale ? "status--stale" : manual || closed ? "status--closed" : "status--live";
+  const stateText = p.stale
+    ? "Datos desactualizados"
+    : manual
+      ? "Puntas del"
+      : closed
+        ? "Mercado cerrado · último dato"
+        : "Actualizado";
   const usage = feed?.usage;
   const usageText = usage
     ? `${usage.provider}: ${f.num(usage.calls, 0)} de ${f.num(usage.free_calls_month, 0)} llamadas bonificadas en ${usage.month}`
@@ -50,22 +57,26 @@ export function Header(p: Props) {
               {stateText} · {f.time(feed?.last_success ?? null)}
             </span>
           </span>
-          <label className="sr-only" htmlFor="refresh-sel">
-            Frecuencia de actualización
-          </label>
-          <select
-            id="refresh-sel"
-            className="select-compact"
-            value={p.intervalSec}
-            onChange={(e) => p.onInterval(Number(e.target.value))}
-            title="Frecuencia de actualización de la pantalla"
-          >
-            {INTERVALS.map((s) => (
-              <option key={s} value={s}>
-                Cada {s} s
-              </option>
-            ))}
-          </select>
+          {!manual && (
+            <>
+              <label className="sr-only" htmlFor="refresh-sel">
+                Frecuencia de actualización
+              </label>
+              <select
+                id="refresh-sel"
+                className="select-compact"
+                value={p.intervalSec}
+                onChange={(e) => p.onInterval(Number(e.target.value))}
+                title="Frecuencia de actualización de la pantalla"
+              >
+                {INTERVALS.map((s) => (
+                  <option key={s} value={s}>
+                    Cada {s} s
+                  </option>
+                ))}
+              </select>
+            </>
+          )}
           <button
             className="icon-btn icon-btn--primary"
             onClick={p.onRefresh}

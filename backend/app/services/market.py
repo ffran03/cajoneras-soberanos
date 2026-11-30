@@ -66,7 +66,8 @@ class MarketService:
     ):
         self.provider = provider
         self.instruments = instruments
-        self.refresh_seconds = max(1.0, refresh_seconds)
+        self.auto = refresh_seconds > 0  # False = solo manual (botón)
+        self.refresh_seconds: float | None = max(1.0, refresh_seconds) if self.auto else None
         self.stale_after = stale_after
         self.max_retries = max(0, max_retries)
         self.backoff = max(0.0, backoff)
@@ -83,7 +84,7 @@ class MarketService:
 
     def should_poll(self) -> bool:
         """Fuera de horario solo se consulta al arrancar (para mostrar el último estado) o a pedido."""
-        return self.market_open or self.status.cycles == 0 or self._forced
+        return self._forced or self.status.cycles == 0 or (self.auto and self.market_open)
 
     async def poll_once(self) -> bool:
         """Un ciclo de actualización con hasta `max_retries` reintentos. True si hubo datos."""
@@ -122,8 +123,8 @@ class MarketService:
         return False
 
     def is_stale(self, ts: datetime | None = None) -> bool:
-        if not self.market_open:
-            return False  # con el mercado cerrado los datos no cambian: no están desactualizados
+        if not self.auto or not self.market_open:
+            return False  # modo manual o mercado cerrado: el dato no se espera que cambie solo
         ref = ts if ts is not None else self.status.last_success
         if ref is None:
             return True
@@ -137,9 +138,12 @@ class MarketService:
                 async with self._poll_lock:
                     await self.poll_once()
                 elapsed = time.monotonic() - started
-                # Tras fallas consecutivas se espera más (máx. 60 s) para no saturar la fuente.
-                penalty = min(60.0, self.refresh_seconds * (2 ** min(self.status.consecutive_failures, 3) - 1))
-                delay = max(0.5, self.refresh_seconds + penalty - elapsed)
+                if self.refresh_seconds is None:
+                    delay = CLOSED_CHECK_SECONDS
+                else:
+                    # Tras fallas consecutivas se espera más (máx. 60 s) para no saturar la fuente.
+                    penalty = min(60.0, self.refresh_seconds * (2 ** min(self.status.consecutive_failures, 3) - 1))
+                    delay = max(0.5, self.refresh_seconds + penalty - elapsed)
             else:
                 delay = CLOSED_CHECK_SECONDS
             self._wake.clear()

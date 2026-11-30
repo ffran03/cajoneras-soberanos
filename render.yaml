@@ -1,0 +1,26 @@
+# Blueprint de Render: https://render.com/docs/blueprint-spec
+# Las variables con "sync: false" se completan en el panel de Render al crear el servicio
+# (nunca se escriben en este archivo).
+services:
+  - type: web
+    name: cajoneras-soberanos
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: MARKET_SOURCE
+        value: iol
+      - key: REFRESH_SECONDS
+        value: "0"
+      - key: IOL_USERNAME
+        sync: false
+      - key: IOL_PASSWORD
+        sync: false
+      - key: DOCTA_CLIENT_ID
+        sync: false
+      - key: DOCTA_CLIENT_SECRET
+        sync: false
+      - key: ACCESS_KEY
+        sync: false

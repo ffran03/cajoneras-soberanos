@@ -9,9 +9,12 @@ from datetime import date
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query
+import secrets
+from urllib.parse import urlencode
+
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from .config import Settings, get_settings
@@ -105,6 +108,38 @@ def build_provider(settings: Settings, reference: ReferenceService) -> MarketDat
     return demo
 
 
+ACCESS_COOKIE = "cajoneras_acceso"
+ACCESS_DENIED_HTML = """<!doctype html><html lang="es-AR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Acceso restringido</title>
+<body style="font-family:system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1rem;color:#07205d">
+<h1 style="font-size:1.3rem">Acceso restringido</h1>
+<p>Abrí la app con el link completo, el que termina en <code>?clave=…</code>.
+Después de entrar una vez, este navegador la recuerda.</p></body></html>"""
+
+
+def install_access_guard(app: FastAPI, key: str) -> None:
+    """Solo deja pasar a quien abrió el link con ?clave=<ACCESS_KEY> (queda guardada en una cookie)."""
+
+    @app.middleware("http")
+    async def access_guard(request: Request, call_next):
+        if request.url.path == "/api/health":
+            return await call_next(request)
+        cookie = request.cookies.get(ACCESS_COOKIE, "")
+        if cookie and secrets.compare_digest(cookie, key):
+            return await call_next(request)
+        given = request.query_params.get("clave", "")
+        if given and secrets.compare_digest(given, key):
+            rest = [(k, v) for k, v in request.query_params.multi_items() if k != "clave"]
+            location = request.url.path + (f"?{urlencode(rest)}" if rest else "")
+            resp = RedirectResponse(location, status_code=303)
+            https = request.headers.get("x-forwarded-proto", request.url.scheme) == "https"
+            resp.set_cookie(ACCESS_COOKIE, key, max_age=365 * 24 * 3600, httponly=True, samesite="lax", secure=https)
+            return resp
+        if request.url.path.startswith("/api/"):
+            return JSONResponse({"detail": "Acceso restringido: falta la clave"}, status_code=401)
+        return HTMLResponse(ACCESS_DENIED_HTML, status_code=401)
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
 
@@ -138,6 +173,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             await reference.stop()
 
     app = FastAPI(title="Cajoneras · Soberanos AR", version="1.0.0", lifespan=lifespan)
+    if settings.access_key:
+        install_access_guard(app, settings.access_key)
+
     app.add_middleware(
         CORSMiddleware, allow_origins=list(settings.cors_origins), allow_methods=["GET", "POST"], allow_headers=["*"]
     )

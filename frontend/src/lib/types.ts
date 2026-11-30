@@ -115,8 +115,10 @@ export interface Snapshot {
     error: string | null;
     consecutive_failures: number;
     stale: boolean;
-    refresh_seconds: number;
+    /** null = solo manual (botón "Actualizar puntas"). */
+    refresh_seconds: number | null;
     stale_after_seconds: number;
+    manual: boolean;
     /** false fuera del horario de mercado (la fuente real no se consulta). */
     market_open: boolean;
     usage: { provider: string; month: string; calls: number; free_calls_month: number } | null;

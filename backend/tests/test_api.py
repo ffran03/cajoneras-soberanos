@@ -106,3 +106,37 @@ def test_instrumento_y_flujos(client):
 
 def test_validar_sin_docta(client):
     assert client.get("/api/validate/S29E7").status_code == 400
+
+
+def test_clave_de_acceso(tmp_path):
+    s = dataclasses.replace(
+        get_settings(),
+        market_source="demo",
+        reference_enabled=False,
+        cache_dir=tmp_path,
+        use_docta_flows=False,
+        docta_client_id="",
+        docta_client_secret="",
+        frontend_dist=tmp_path / "no-dist",
+        access_key="secreta123",
+    )
+    with TestClient(create_app(s)) as c:
+        assert c.get("/api/health").status_code == 200  # libre para chequeos del hosting
+        assert c.get("/api/config").status_code == 401
+        assert c.get("/api/config?clave=otra").status_code == 401
+        r = c.get("/api/config?clave=secreta123", follow_redirects=False)
+        assert r.status_code == 303 and r.headers["location"] == "/api/config"
+        assert c.get("/api/config").status_code == 200  # la cookie quedó guardada
+
+
+def test_modo_manual_no_consulta_solo():
+    from app.providers.demo import DemoProvider
+    from app.services.market import MarketService
+
+    svc = MarketService(DemoProvider(lambda: None), [], refresh_seconds=0, stale_after=15)
+    assert not svc.auto and svc.refresh_seconds is None
+    assert svc.should_poll()  # al arrancar
+    svc.status.cycles = 1
+    assert not svc.should_poll() and not svc.is_stale()
+    svc.trigger()
+    assert svc.should_poll()  # botón

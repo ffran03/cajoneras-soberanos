@@ -57,7 +57,10 @@ def _codes(name: str, default: str) -> dict[int, str]:
 @dataclass(frozen=True)
 class Settings:
     market_source: str = field(default_factory=lambda: _env("MARKET_SOURCE", "demo").lower())
-    refresh_seconds: float = field(default_factory=lambda: _float("REFRESH_SECONDS", 10.0))
+    # 0 = solo manual: las puntas se piden únicamente con el botón "Actualizar puntas".
+    refresh_seconds: float = field(default_factory=lambda: _float("REFRESH_SECONDS", 0.0))
+    # Clave de acceso: si está definida, la app solo abre con el link que la incluye (?clave=...).
+    access_key: str = field(default_factory=lambda: _env("ACCESS_KEY"))
     stale_after_seconds: float = field(default_factory=lambda: _float("STALE_AFTER_SECONDS", 0.0))
     max_retries: int = field(default_factory=lambda: _int("MAX_RETRIES", 3))
     retry_backoff_seconds: float = field(default_factory=lambda: _float("RETRY_BACKOFF_SECONDS", 0.5))

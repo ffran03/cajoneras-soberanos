@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+*.tsbuildinfo
+# Secretos: nunca dentro de la imagen
+.env
+backend/.env
+backend/app/data/cache
+*.pdf

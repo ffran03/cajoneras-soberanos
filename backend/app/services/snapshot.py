@@ -240,6 +240,7 @@ def build_snapshot(
             "refresh_seconds": market.refresh_seconds,
             "stale_after_seconds": market.stale_after,
             "market_open": market.market_open,
+            "manual": not market.auto,
             "usage": getattr(market.provider, "usage", None),
         },
         "params": {
