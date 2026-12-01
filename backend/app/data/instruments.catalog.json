@@ -1,0 +1,2249 @@
+{
+ "readme": "Generado por la app desde la API de Docta (catálogo, cashflow y calculadora). Se actualiza solo; los instrumentos de instruments.json tienen prioridad.",
+ "synced_at": "2026-12-01T09:35:01.415410+00:00",
+ "instruments": {
+  "CUAP": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:24.524777+00:00",
+   "definition": {
+    "ticker": "CUAP",
+    "family": "CER",
+    "issue_date": "2003-12-31",
+    "maturity": "2045-12-31",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 1.45506393984,
+    "flows": [
+     {
+      "date": "2014-06-30",
+      "interest": 34.7686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2014-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2016-06-30",
+      "interest": 1.6504657534,
+      "amortization": 0.0
+     },
+     {
+      "date": "2016-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2017-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2017-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2018-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2018-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2019-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2019-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2020-06-30",
+      "interest": 1.6504657534,
+      "amortization": 0.0
+     },
+     {
+      "date": "2020-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2021-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2021-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2022-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2022-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-06-30",
+      "interest": 1.6504657534,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2025-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2025-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2026-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2026-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2027-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2027-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2028-06-30",
+      "interest": 1.6504657534,
+      "amortization": 0.0
+     },
+     {
+      "date": "2028-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2029-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2029-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2030-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2030-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2031-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2031-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2032-06-30",
+      "interest": 1.6504657534,
+      "amortization": 0.0
+     },
+     {
+      "date": "2032-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2033-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2033-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2034-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2034-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2035-06-30",
+      "interest": 1.6413972603,
+      "amortization": 0.0
+     },
+     {
+      "date": "2035-12-31",
+      "interest": 1.6686027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2036-06-30",
+      "interest": 1.6504657534,
+      "amortization": 5.0
+     },
+     {
+      "date": "2036-12-31",
+      "interest": 1.5851726027,
+      "amortization": 5.0
+     },
+     {
+      "date": "2037-06-30",
+      "interest": 1.4772575342,
+      "amortization": 5.0
+     },
+     {
+      "date": "2037-12-31",
+      "interest": 1.4183123288,
+      "amortization": 5.0
+     },
+     {
+      "date": "2038-06-30",
+      "interest": 1.3131178082,
+      "amortization": 5.0
+     },
+     {
+      "date": "2038-12-31",
+      "interest": 1.2514520548,
+      "amortization": 5.0
+     },
+     {
+      "date": "2039-06-30",
+      "interest": 1.1489780822,
+      "amortization": 5.0
+     },
+     {
+      "date": "2039-12-31",
+      "interest": 1.0845917808,
+      "amortization": 5.0
+     },
+     {
+      "date": "2040-06-30",
+      "interest": 0.9902794521,
+      "amortization": 5.0
+     },
+     {
+      "date": "2040-12-31",
+      "interest": 0.9177315068,
+      "amortization": 5.0
+     },
+     {
+      "date": "2041-06-30",
+      "interest": 0.8206986301,
+      "amortization": 5.0
+     },
+     {
+      "date": "2041-12-31",
+      "interest": 0.7508712329,
+      "amortization": 5.0
+     },
+     {
+      "date": "2042-06-30",
+      "interest": 0.6565589041,
+      "amortization": 5.0
+     },
+     {
+      "date": "2042-12-31",
+      "interest": 0.5840109589,
+      "amortization": 5.0
+     },
+     {
+      "date": "2043-06-30",
+      "interest": 0.4924191781,
+      "amortization": 5.0
+     },
+     {
+      "date": "2043-12-31",
+      "interest": 0.4171506849,
+      "amortization": 5.0
+     },
+     {
+      "date": "2044-06-30",
+      "interest": 0.3300931507,
+      "amortization": 5.0
+     },
+     {
+      "date": "2044-12-31",
+      "interest": 0.250290411,
+      "amortization": 5.0
+     },
+     {
+      "date": "2045-06-30",
+      "interest": 0.164139726,
+      "amortization": 5.0
+     },
+     {
+      "date": "2045-12-31",
+      "interest": 0.083430137,
+      "amortization": 5.0
+     }
+    ],
+    "kind": "CUASIPAR",
+    "name": "CUASIPAR vto. 31/12/2045",
+    "verified": false,
+    "notes": "No coincide con la calculadora de Docta: a TIR 8.00% da 84.3303 y nuestros flujos 63.2419 por 100 VN (-25.01%)."
+   }
+  },
+  "D12M7": {
+   "family": "DL",
+   "synced_at": "2026-12-01T09:35:33.260422+00:00",
+   "definition": {
+    "ticker": "D12M7",
+    "family": "DL",
+    "issue_date": "2026-11-30",
+    "maturity": "2027-05-12",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "flows": [
+     {
+      "date": "2027-05-12",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "LETRA DL",
+    "name": "LETRA DL vto. 12/05/2027",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "D30N6": {
+   "family": "DL",
+   "skip": "vencido",
+   "maturity": "2026-11-30",
+   "synced_at": "2026-12-01T09:35:32.790382+00:00"
+  },
+  "DICP": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:21.077367+00:00",
+   "definition": {
+    "ticker": "DICP",
+    "family": "CER",
+    "issue_date": "2003-12-31",
+    "maturity": "2034-01-02",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 1.45506393984,
+    "flows": [
+     {
+      "date": "2004-06-30",
+      "interest": 1.7660928769,
+      "amortization": 0.0
+     },
+     {
+      "date": "2004-12-31",
+      "interest": 1.7855004909,
+      "amortization": 0.0
+     },
+     {
+      "date": "2005-06-30",
+      "interest": 1.7563890699,
+      "amortization": 0.0
+     },
+     {
+      "date": "2006-01-02",
+      "interest": 1.804908105,
+      "amortization": 0.0
+     },
+     {
+      "date": "2006-06-30",
+      "interest": 1.7369814558,
+      "amortization": 0.0
+     },
+     {
+      "date": "2007-01-02",
+      "interest": 1.804908105,
+      "amortization": 0.0
+     },
+     {
+      "date": "2007-07-02",
+      "interest": 1.7563890699,
+      "amortization": 0.0
+     },
+     {
+      "date": "2008-01-02",
+      "interest": 1.7855004909,
+      "amortization": 0.0
+     },
+     {
+      "date": "2008-06-30",
+      "interest": 1.7466852629,
+      "amortization": 0.0
+     },
+     {
+      "date": "2008-12-31",
+      "interest": 1.7855004909,
+      "amortization": 0.0
+     },
+     {
+      "date": "2009-06-30",
+      "interest": 2.5558923382,
+      "amortization": 0.0
+     },
+     {
+      "date": "2009-12-31",
+      "interest": 2.5982551946,
+      "amortization": 0.0
+     },
+     {
+      "date": "2010-06-30",
+      "interest": 2.5558923382,
+      "amortization": 0.0
+     },
+     {
+      "date": "2011-01-03",
+      "interest": 2.640618051,
+      "amortization": 0.0
+     },
+     {
+      "date": "2011-06-30",
+      "interest": 2.5135294818,
+      "amortization": 0.0
+     },
+     {
+      "date": "2012-01-03",
+      "interest": 2.640618051,
+      "amortization": 0.0
+     },
+     {
+      "date": "2012-07-02",
+      "interest": 2.5558923382,
+      "amortization": 0.0
+     },
+     {
+      "date": "2012-12-31",
+      "interest": 2.5700132904,
+      "amortization": 0.0
+     },
+     {
+      "date": "2013-07-01",
+      "interest": 2.5700132904,
+      "amortization": 0.0
+     },
+     {
+      "date": "2014-01-02",
+      "interest": 2.6123761468,
+      "amortization": 0.0
+     },
+     {
+      "date": "2014-06-30",
+      "interest": 3.6296064112,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-01-02",
+      "interest": 3.7715463268,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-06-30",
+      "interest": 3.6296064112,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-12-31",
+      "interest": 3.7309920652,
+      "amortization": 0.0
+     },
+     {
+      "date": "2016-06-30",
+      "interest": 3.6904378036,
+      "amortization": 0.0
+     },
+     {
+      "date": "2017-01-02",
+      "interest": 3.7715463268,
+      "amortization": 0.0
+     },
+     {
+      "date": "2017-06-30",
+      "interest": 3.6296064112,
+      "amortization": 0.0
+     },
+     {
+      "date": "2018-01-02",
+      "interest": 3.7715463268,
+      "amortization": 0.0
+     },
+     {
+      "date": "2018-07-02",
+      "interest": 3.6701606728,
+      "amortization": 0.0
+     },
+     {
+      "date": "2019-01-02",
+      "interest": 3.7309920652,
+      "amortization": 0.0
+     },
+     {
+      "date": "2019-07-01",
+      "interest": 3.6498835421,
+      "amortization": 0.0
+     },
+     {
+      "date": "2020-01-02",
+      "interest": 3.7512691959,
+      "amortization": 0.0
+     },
+     {
+      "date": "2020-06-30",
+      "interest": 3.6498835421,
+      "amortization": 0.0
+     },
+     {
+      "date": "2021-01-04",
+      "interest": 3.8121005884,
+      "amortization": 0.0
+     },
+     {
+      "date": "2021-06-30",
+      "interest": 3.5890521496,
+      "amortization": 0.0
+     },
+     {
+      "date": "2022-01-03",
+      "interest": 3.7918234575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2022-06-30",
+      "interest": 3.6093292805,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-01-02",
+      "interest": 3.7715463268,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-06-30",
+      "interest": 3.6296064112,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-01-02",
+      "interest": 3.7715463268,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-07-01",
+      "interest": 3.6701606728,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2025-01-02",
+      "interest": 3.7512691959,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2025-06-30",
+      "interest": 3.6296064112,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2025-12-31",
+      "interest": 3.7309920652,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2026-06-30",
+      "interest": 3.6701606728,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2026-12-31",
+      "interest": 2.7982440489,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2027-06-30",
+      "interest": 2.5691124709,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2027-12-31",
+      "interest": 2.4251448424,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2028-06-30",
+      "interest": 2.2142626822,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2029-01-02",
+      "interest": 2.0743504798,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2029-07-02",
+      "interest": 1.8350803364,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2029-12-31",
+      "interest": 1.6606970116,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2030-07-01",
+      "interest": 1.4761751215,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2030-12-31",
+      "interest": 1.2987502271,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2031-06-30",
+      "interest": 1.1010482019,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2031-12-31",
+      "interest": 0.9327480163,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2032-06-30",
+      "interest": 0.7380875607,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2032-12-31",
+      "interest": 0.5596488098,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2033-06-30",
+      "interest": 0.3670160673,
+      "amortization": 6.347472331
+     },
+     {
+      "date": "2034-01-02",
+      "interest": 0.1885773164,
+      "amortization": 6.347472331
+     }
+    ],
+    "kind": "DISCOUNT",
+    "name": "DISCOUNT vto. 02/01/2034",
+    "face_value": 126.9494466209,
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora. Docta valúa este bono con un factor 1.2695 sobre los flujos de su cashflow (capitalización de intereses): se aplicó y el precio coincide con su calculadora a TIR 8% y 12%."
+   }
+  },
+  "DIP0": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:17.693824+00:00",
+   "definition": {
+    "ticker": "DIP0",
+    "family": "CER",
+    "issue_date": "2003-12-31",
+    "maturity": "2033-12-31",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 1.45506393984,
+    "flows": [
+     {
+      "date": "2010-06-30",
+      "interest": 48.1211650481,
+      "amortization": 0.0
+     },
+     {
+      "date": "2010-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2011-06-30",
+      "interest": 3.6704302038,
+      "amortization": 0.0
+     },
+     {
+      "date": "2011-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2012-06-30",
+      "interest": 3.6907088237,
+      "amortization": 0.0
+     },
+     {
+      "date": "2012-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2013-06-30",
+      "interest": 3.6704302038,
+      "amortization": 0.0
+     },
+     {
+      "date": "2013-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2014-06-30",
+      "interest": 3.6704302038,
+      "amortization": 0.0
+     },
+     {
+      "date": "2014-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-06-30",
+      "interest": 3.6704302038,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2016-06-30",
+      "interest": 3.6907088237,
+      "amortization": 0.0
+     },
+     {
+      "date": "2016-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2017-06-30",
+      "interest": 3.6704302038,
+      "amortization": 0.0
+     },
+     {
+      "date": "2017-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2018-06-30",
+      "interest": 3.6704302038,
+      "amortization": 0.0
+     },
+     {
+      "date": "2018-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2019-06-30",
+      "interest": 3.6704302038,
+      "amortization": 0.0
+     },
+     {
+      "date": "2019-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2020-06-30",
+      "interest": 3.6907088237,
+      "amortization": 0.0
+     },
+     {
+      "date": "2020-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2021-06-30",
+      "interest": 3.6704302038,
+      "amortization": 0.0
+     },
+     {
+      "date": "2021-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2022-06-30",
+      "interest": 3.6704302038,
+      "amortization": 0.0
+     },
+     {
+      "date": "2022-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-06-30",
+      "interest": 3.6704302038,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-12-31",
+      "interest": 3.7312660636,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-06-30",
+      "interest": 3.6907088237,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2024-12-31",
+      "interest": 3.7312660636,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2025-06-30",
+      "interest": 3.6704302038,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2025-12-31",
+      "interest": 3.7312660636,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2026-06-30",
+      "interest": 3.6704302038,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2026-12-31",
+      "interest": 2.7984495477,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2027-06-30",
+      "interest": 2.5693011427,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2027-12-31",
+      "interest": 2.4253229414,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2028-06-30",
+      "interest": 2.2144252943,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2028-12-31",
+      "interest": 2.052196335,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2029-06-30",
+      "interest": 1.8352151019,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2029-12-31",
+      "interest": 1.6790697285,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2030-06-30",
+      "interest": 1.4681720816,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2030-12-31",
+      "interest": 1.3059431222,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2031-06-30",
+      "interest": 1.1011290612,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2031-12-31",
+      "interest": 0.9328165159,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2032-06-30",
+      "interest": 0.7381417647,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2032-12-31",
+      "interest": 0.5596899095,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2033-06-30",
+      "interest": 0.3670430204,
+      "amortization": 6.3479384798
+     },
+     {
+      "date": "2033-12-31",
+      "interest": 0.1865633032,
+      "amortization": 6.3479384798
+     }
+    ],
+    "kind": "DISCOUNT",
+    "name": "DISCOUNT vto. 31/12/2033",
+    "face_value": 126.9587695953,
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora. Docta valúa este bono con un factor 1.2696 sobre los flujos de su cashflow (capitalización de intereses): se aplicó y el precio coincide con su calculadora a TIR 8% y 12%."
+   }
+  },
+  "PAP0": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:22.566594+00:00",
+   "definition": {
+    "ticker": "PAP0",
+    "family": "CER",
+    "issue_date": "2003-12-31",
+    "maturity": "2038-12-31",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 1.45506393984,
+    "flows": [
+     {
+      "date": "2010-09-30",
+      "interest": 7.9690410959,
+      "amortization": 0.0
+     },
+     {
+      "date": "2011-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2011-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2012-03-31",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2012-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2013-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2013-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2014-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2014-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2016-03-31",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2016-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2017-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2017-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2018-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2018-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2019-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2019-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2020-03-31",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2020-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2021-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2021-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2022-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2022-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-03-31",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2025-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2025-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2026-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2026-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2027-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2027-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2028-03-31",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2028-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2029-03-31",
+      "interest": 1.2366027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2029-09-30",
+      "interest": 1.2433972603,
+      "amortization": 5.0
+     },
+     {
+      "date": "2030-03-31",
+      "interest": 1.1747726027,
+      "amortization": 5.0
+     },
+     {
+      "date": "2030-09-30",
+      "interest": 1.1190575342,
+      "amortization": 5.0
+     },
+     {
+      "date": "2031-03-31",
+      "interest": 1.0511123288,
+      "amortization": 5.0
+     },
+     {
+      "date": "2031-09-30",
+      "interest": 0.9947178082,
+      "amortization": 5.0
+     },
+     {
+      "date": "2032-03-31",
+      "interest": 0.9325479452,
+      "amortization": 5.0
+     },
+     {
+      "date": "2032-09-30",
+      "interest": 0.8703780822,
+      "amortization": 5.0
+     },
+     {
+      "date": "2033-03-31",
+      "interest": 0.8037917808,
+      "amortization": 5.0
+     },
+     {
+      "date": "2033-09-30",
+      "interest": 0.7460383562,
+      "amortization": 5.0
+     },
+     {
+      "date": "2034-03-31",
+      "interest": 0.6801315068,
+      "amortization": 5.0
+     },
+     {
+      "date": "2034-09-30",
+      "interest": 0.6216986301,
+      "amortization": 5.0
+     },
+     {
+      "date": "2035-03-31",
+      "interest": 0.5564712329,
+      "amortization": 5.0
+     },
+     {
+      "date": "2035-09-30",
+      "interest": 0.4973589041,
+      "amortization": 5.0
+     },
+     {
+      "date": "2036-03-31",
+      "interest": 0.4351890411,
+      "amortization": 5.0
+     },
+     {
+      "date": "2036-09-30",
+      "interest": 0.3730191781,
+      "amortization": 5.0
+     },
+     {
+      "date": "2037-03-31",
+      "interest": 0.3091506849,
+      "amortization": 5.0
+     },
+     {
+      "date": "2037-09-30",
+      "interest": 0.2486794521,
+      "amortization": 5.0
+     },
+     {
+      "date": "2038-03-31",
+      "interest": 0.185490411,
+      "amortization": 5.0
+     },
+     {
+      "date": "2038-09-30",
+      "interest": 0.124339726,
+      "amortization": 5.0
+     },
+     {
+      "date": "2038-12-31",
+      "interest": 0.0312547945,
+      "amortization": 5.0
+     }
+    ],
+    "kind": "PAR",
+    "name": "PAR vto. 31/12/2038",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "PARP": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:23.520262+00:00",
+   "definition": {
+    "ticker": "PARP",
+    "family": "CER",
+    "issue_date": "2003-12-31",
+    "maturity": "2038-12-31",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 1.45506393984,
+    "flows": [
+     {
+      "date": "2004-03-31",
+      "interest": 0.1570684932,
+      "amortization": 0.0
+     },
+     {
+      "date": "2004-09-30",
+      "interest": 0.3158630137,
+      "amortization": 0.0
+     },
+     {
+      "date": "2005-03-31",
+      "interest": 0.3141369863,
+      "amortization": 0.0
+     },
+     {
+      "date": "2005-09-30",
+      "interest": 0.3158630137,
+      "amortization": 0.0
+     },
+     {
+      "date": "2006-03-31",
+      "interest": 0.3141369863,
+      "amortization": 0.0
+     },
+     {
+      "date": "2006-09-30",
+      "interest": 0.3158630137,
+      "amortization": 0.0
+     },
+     {
+      "date": "2007-03-31",
+      "interest": 0.3141369863,
+      "amortization": 0.0
+     },
+     {
+      "date": "2007-09-30",
+      "interest": 0.3158630137,
+      "amortization": 0.0
+     },
+     {
+      "date": "2008-03-31",
+      "interest": 0.3158630137,
+      "amortization": 0.0
+     },
+     {
+      "date": "2008-09-30",
+      "interest": 0.3158630137,
+      "amortization": 0.0
+     },
+     {
+      "date": "2009-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2009-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2010-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2010-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2011-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2011-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2012-03-31",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2012-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2013-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2013-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2014-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2014-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2015-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2016-03-31",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2016-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2017-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2017-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2018-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2018-09-30",
+      "interest": 0.5916164384,
+      "amortization": 0.0
+     },
+     {
+      "date": "2019-03-31",
+      "interest": 0.5883835616,
+      "amortization": 0.0
+     },
+     {
+      "date": "2019-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2020-03-31",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2020-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2021-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2021-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2022-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2022-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-03-31",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2025-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2025-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2026-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2026-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2027-03-31",
+      "interest": 0.8825753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2027-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2028-03-31",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2028-09-30",
+      "interest": 0.8874246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2029-03-31",
+      "interest": 1.2366027397,
+      "amortization": 0.0
+     },
+     {
+      "date": "2029-09-30",
+      "interest": 1.2433972603,
+      "amortization": 5.0
+     },
+     {
+      "date": "2030-03-31",
+      "interest": 1.1747726027,
+      "amortization": 5.0
+     },
+     {
+      "date": "2030-09-30",
+      "interest": 1.1190575342,
+      "amortization": 5.0
+     },
+     {
+      "date": "2031-03-31",
+      "interest": 1.0511123288,
+      "amortization": 5.0
+     },
+     {
+      "date": "2031-09-30",
+      "interest": 0.9947178082,
+      "amortization": 5.0
+     },
+     {
+      "date": "2032-03-31",
+      "interest": 0.9325479452,
+      "amortization": 5.0
+     },
+     {
+      "date": "2032-09-30",
+      "interest": 0.8703780822,
+      "amortization": 5.0
+     },
+     {
+      "date": "2033-03-31",
+      "interest": 0.8037917808,
+      "amortization": 5.0
+     },
+     {
+      "date": "2033-09-30",
+      "interest": 0.7460383562,
+      "amortization": 5.0
+     },
+     {
+      "date": "2034-03-31",
+      "interest": 0.6801315068,
+      "amortization": 5.0
+     },
+     {
+      "date": "2034-09-30",
+      "interest": 0.6216986301,
+      "amortization": 5.0
+     },
+     {
+      "date": "2035-03-31",
+      "interest": 0.5564712329,
+      "amortization": 5.0
+     },
+     {
+      "date": "2035-09-30",
+      "interest": 0.4973589041,
+      "amortization": 5.0
+     },
+     {
+      "date": "2036-03-31",
+      "interest": 0.4351890411,
+      "amortization": 5.0
+     },
+     {
+      "date": "2036-09-30",
+      "interest": 0.3730191781,
+      "amortization": 5.0
+     },
+     {
+      "date": "2037-03-31",
+      "interest": 0.3091506849,
+      "amortization": 5.0
+     },
+     {
+      "date": "2037-09-30",
+      "interest": 0.2486794521,
+      "amortization": 5.0
+     },
+     {
+      "date": "2038-03-31",
+      "interest": 0.185490411,
+      "amortization": 5.0
+     },
+     {
+      "date": "2038-09-30",
+      "interest": 0.124339726,
+      "amortization": 5.0
+     },
+     {
+      "date": "2038-12-31",
+      "interest": 0.0312547945,
+      "amortization": 5.0
+     }
+    ],
+    "kind": "PAR",
+    "name": "PAR vto. 31/12/2038",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "S16F7": {
+   "family": "FIXED",
+   "synced_at": "2026-12-01T09:35:03.096584+00:00",
+   "definition": {
+    "ticker": "S16F7",
+    "family": "FIXED",
+    "issue_date": "2026-11-30",
+    "maturity": "2027-02-16",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "redemption": 105.66770361,
+    "kind": "LECAP",
+    "name": "LECAP vto. 16/02/2027",
+    "verified": false,
+    "notes": "Docta informa un valor final de 100.464444, pero con la TEM de 2.20% capitalizada desde la emisión da 105.667704: se usa este último. Verificar con el prospecto. No coincide con la calculadora de Docta: a TIR 30.00% da 95.1234 y nuestros flujos 100.0500 por 100 VN (+5.18%)."
+   }
+  },
+  "S16L7": {
+   "family": "FIXED",
+   "synced_at": "2026-12-01T09:35:04.084298+00:00",
+   "definition": {
+    "ticker": "S16L7",
+    "family": "FIXED",
+    "issue_date": "2026-11-30",
+    "maturity": "2027-07-16",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "redemption": 120.44435566,
+    "kind": "LECAP",
+    "name": "LECAP vto. 16/07/2027",
+    "verified": false,
+    "notes": "Docta informa un valor final de 101.569444, pero con la TEM de 2.50% capitalizada desde la emisión da 120.444356: se usa este último. Verificar con el prospecto. No coincide con la calculadora de Docta: a TIR 30.00% da 86.3400 y nuestros flujos 102.3847 por 100 VN (+18.58%)."
+   }
+  },
+  "S30N6": {
+   "family": "FIXED",
+   "skip": "vencido",
+   "maturity": "2026-11-30",
+   "synced_at": "2026-12-01T09:35:06.009571+00:00"
+  },
+  "TMVE8": {
+   "family": "DL",
+   "synced_at": "2026-12-01T09:35:31.821778+00:00",
+   "definition": {
+    "ticker": "TMVE8",
+    "family": "DL",
+    "issue_date": "2026-07-31",
+    "maturity": "2028-01-31",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "flows": [
+     {
+      "date": "2028-01-31",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONO DL",
+    "name": "BONO DL vto. 31/01/2028",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TTD26": {
+   "family": "FIXED",
+   "synced_at": "2026-12-01T09:35:05.027730+00:00",
+   "definition": {
+    "ticker": "TTD26",
+    "family": "FIXED",
+    "issue_date": "2025-01-29",
+    "maturity": "2026-12-15",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "redemption": 180.90344797,
+    "kind": "DUAL",
+    "name": "DUAL vto. 15/12/2026",
+    "verified": false,
+    "notes": "No coincide con la calculadora de Docta: a TIR 30.00% da 99.0699 y nuestros flujos 179.2209 por 100 VN (+80.90%)."
+   }
+  },
+  "TX31": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:07.471938+00:00",
+   "definition": {
+    "ticker": "TX31",
+    "family": "CER",
+    "issue_date": "2022-05-31",
+    "maturity": "2031-12-01",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 46.9130015738,
+    "flows": [
+     {
+      "date": "2022-11-30",
+      "interest": 1.2534246575,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-05-30",
+      "interest": 1.2397260274,
+      "amortization": 0.0
+     },
+     {
+      "date": "2023-11-30",
+      "interest": 1.2602739726,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-05-30",
+      "interest": 1.2465753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2024-12-02",
+      "interest": 1.2739726027,
+      "amortization": 0.0
+     },
+     {
+      "date": "2025-05-30",
+      "interest": 1.2260273973,
+      "amortization": 0.0
+     },
+     {
+      "date": "2025-12-01",
+      "interest": 1.2671232877,
+      "amortization": 0.0
+     },
+     {
+      "date": "2026-06-01",
+      "interest": 1.2465753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2026-11-30",
+      "interest": 1.2465753425,
+      "amortization": 0.0
+     },
+     {
+      "date": "2027-05-31",
+      "interest": 1.2465753425,
+      "amortization": 10.0
+     },
+     {
+      "date": "2027-11-30",
+      "interest": 1.1280821918,
+      "amortization": 10.0
+     },
+     {
+      "date": "2028-05-30",
+      "interest": 0.997260274,
+      "amortization": 10.0
+     },
+     {
+      "date": "2028-11-30",
+      "interest": 0.8821917808,
+      "amortization": 10.0
+     },
+     {
+      "date": "2029-05-30",
+      "interest": 0.7438356164,
+      "amortization": 10.0
+     },
+     {
+      "date": "2029-11-30",
+      "interest": 0.6301369863,
+      "amortization": 10.0
+     },
+     {
+      "date": "2030-05-30",
+      "interest": 0.495890411,
+      "amortization": 10.0
+     },
+     {
+      "date": "2030-12-02",
+      "interest": 0.3821917808,
+      "amortization": 10.0
+     },
+     {
+      "date": "2031-05-30",
+      "interest": 0.2452054795,
+      "amortization": 10.0
+     },
+     {
+      "date": "2031-12-01",
+      "interest": 0.1267123288,
+      "amortization": 10.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 01/12/2031",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TXMD8": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:20.125213+00:00",
+   "definition": {
+    "ticker": "TXMD8",
+    "family": "CER",
+    "issue_date": "2026-06-12",
+    "maturity": "2028-12-15",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 779.88639312623,
+    "flows": [
+     {
+      "date": "2028-12-15",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 15/12/2028",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TXMD9": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:27.009530+00:00",
+   "definition": {
+    "ticker": "TXMD9",
+    "family": "CER",
+    "issue_date": "2026-06-12",
+    "maturity": "2029-12-14",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 779.88639312623,
+    "flows": [
+     {
+      "date": "2029-12-14",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 14/12/2029",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TXMJ0": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:28.021151+00:00",
+   "definition": {
+    "ticker": "TXMJ0",
+    "family": "CER",
+    "issue_date": "2026-06-12",
+    "maturity": "2030-06-28",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 779.88639312623,
+    "flows": [
+     {
+      "date": "2030-06-28",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 28/06/2030",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TXMJ8": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:15.697148+00:00",
+   "definition": {
+    "ticker": "TXMJ8",
+    "family": "CER",
+    "issue_date": "2026-05-15",
+    "maturity": "2028-06-30",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 758.11795391868,
+    "flows": [
+     {
+      "date": "2028-06-30",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 30/06/2028",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TXMJ9": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:16.681230+00:00",
+   "definition": {
+    "ticker": "TXMJ9",
+    "family": "CER",
+    "issue_date": "2026-04-30",
+    "maturity": "2029-06-29",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 746.38092265237,
+    "flows": [
+     {
+      "date": "2029-06-29",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 29/06/2029",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TZXA7": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:06.463218+00:00",
+   "definition": {
+    "ticker": "TZXA7",
+    "family": "CER",
+    "issue_date": "2025-11-28",
+    "maturity": "2027-04-30",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 651.89806244294,
+    "flows": [
+     {
+      "date": "2027-04-30",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 30/04/2027",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TZXD8": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:14.761784+00:00",
+   "definition": {
+    "ticker": "TZXD8",
+    "family": "CER",
+    "issue_date": "2026-06-30",
+    "maturity": "2028-12-15",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 791.48970450621,
+    "flows": [
+     {
+      "date": "2028-12-15",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 15/12/2028",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TZXM7": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:09.422550+00:00",
+   "definition": {
+    "ticker": "TZXM7",
+    "family": "CER",
+    "issue_date": "2024-05-20",
+    "maturity": "2027-03-31",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 361.31760345721,
+    "flows": [
+     {
+      "date": "2027-03-31",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 31/03/2027",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TZXM8": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:26.043798+00:00",
+   "definition": {
+    "ticker": "TZXM8",
+    "family": "CER",
+    "issue_date": "2026-03-31",
+    "maturity": "2028-03-31",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 723.05998062192,
+    "flows": [
+     {
+      "date": "2028-03-31",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 31/03/2028",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TZXM9": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:19.192058+00:00",
+   "definition": {
+    "ticker": "TZXM9",
+    "family": "CER",
+    "issue_date": "2026-04-01",
+    "maturity": "2029-03-28",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 725.20640921375,
+    "flows": [
+     {
+      "date": "2029-03-28",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 28/03/2029",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TZXO7": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:12.826791+00:00",
+   "definition": {
+    "ticker": "TZXO7",
+    "family": "CER",
+    "issue_date": "2026-06-30",
+    "maturity": "2027-10-29",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 791.48970450621,
+    "flows": [
+     {
+      "date": "2027-10-29",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 29/10/2027",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TZXS7": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:11.812745+00:00",
+   "definition": {
+    "ticker": "TZXS7",
+    "family": "CER",
+    "issue_date": "2026-03-30",
+    "maturity": "2027-09-30",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 722.32212713887,
+    "flows": [
+     {
+      "date": "2027-09-30",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 30/09/2027",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TZXS8": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:10.828170+00:00",
+   "definition": {
+    "ticker": "TZXS8",
+    "family": "CER",
+    "issue_date": "2026-03-30",
+    "maturity": "2028-09-30",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 722.32212713887,
+    "flows": [
+     {
+      "date": "2028-09-30",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 30/09/2028",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "TZXY7": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:13.779115+00:00",
+   "definition": {
+    "ticker": "TZXY7",
+    "family": "CER",
+    "issue_date": "2025-12-15",
+    "maturity": "2027-05-31",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 659.67889566652,
+    "flows": [
+     {
+      "date": "2027-05-31",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "BONCER",
+    "name": "BONCER vto. 31/05/2027",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "X29E7": {
+   "family": "CER",
+   "synced_at": "2026-12-01T09:35:08.471759+00:00",
+   "definition": {
+    "ticker": "X29E7",
+    "family": "CER",
+    "issue_date": "2026-08-14",
+    "maturity": "2027-01-29",
+    "day_count": "ACT/365",
+    "settlement_days": 1,
+    "price_quote_per": 100,
+    "source": "Docta (catálogo automático)",
+    "cer_base": 815.43451086916,
+    "flows": [
+     {
+      "date": "2027-01-29",
+      "interest": 0.0,
+      "amortization": 100.0
+     }
+    ],
+    "kind": "LECER",
+    "name": "LECER vto. 29/01/2027",
+    "verified": true,
+    "notes": "Flujos y referencias de Docta; precio verificado contra su calculadora."
+   }
+  },
+  "X30N6": {
+   "family": "CER",
+   "skip": "vencido",
+   "maturity": "2026-11-30",
+   "synced_at": "2026-12-01T09:35:10.376039+00:00"
+  }
+ }
+}

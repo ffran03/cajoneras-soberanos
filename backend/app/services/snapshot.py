@@ -252,6 +252,7 @@ def build_snapshot(
             "tc": ctx.fx.spot if ctx.fx else None,
             "tc_date": ctx.fx.spot_date.isoformat() if ctx.fx else None,
             "tc_overridden": params.tc_override is not None,
+            "tc_source": ctx.fx.source if ctx.fx else None,
         },
         "instruments": rows,
         "curves": build_curves(rows),

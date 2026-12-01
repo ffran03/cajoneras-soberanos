@@ -103,14 +103,23 @@ class DoctaClient:
     async def intraday_yields(self, symbol: str) -> dict:
         return await self._request("GET", f"/api/v1/bonds/yields/{symbol}/intraday")
 
-    async def pricer(self, ticker: str, dirty_price: float, settlement_days: int, operation_date: date) -> dict:
+    async def pricer(
+        self,
+        ticker: str,
+        value: float,
+        settlement_days: int,
+        operation_date: date,
+        target: str = "price",
+    ) -> dict:
+        """Calculadora de Docta. `target="price"`: `value` es el precio sucio; `target="tir"`:
+        `value` es la TIR en decimales y Docta devuelve el precio (`market_price`)."""
         code = self.s.docta_settlement_codes.get(settlement_days)
         if code is None:
             raise ProviderError(f"Docta: sin código de liquidación para T+{settlement_days}")
         body = {
             "ticker": ticker,
-            "target": "price",
-            "value": round(dirty_price, 6),
+            "target": target,
+            "value": round(value, 6 if target == "price" else 10),
             "settlement_entry": code,
             "operation_date": operation_date.isoformat(),
         }
@@ -128,6 +137,51 @@ def _problem(resp: httpx.Response) -> str:
     if isinstance(body, dict):
         return str(body.get("detail") or body.get("title") or body)[:200]
     return str(body)[:200]
+
+
+# La API real devuelve estos campos con erratas (verificado el 01/12/2026); se copian también
+# con el nombre correcto para que el resto del código lea uno solo.
+PRICER_ALIASES = {
+    "settlment_date": "settlement_date",
+    "cer_settlment_date": "cer_settlement_date",
+    "uva_settlment_date": "uva_settlement_date",
+    "accured_interest": "accrued_interest",
+}
+
+
+def pricer_fields(payload: Any) -> dict:
+    """Campos de la respuesta de la calculadora, venga plana, en `data` o en `pricer`, con los
+    nombres corregidos (`settlment_date` → `settlement_date`, etc.)."""
+    if not isinstance(payload, dict):
+        return {}
+    fields = payload
+    for key in ("data", "pricer", "result"):
+        inner = payload.get(key)
+        if isinstance(inner, dict):
+            fields = inner
+            break
+    fields = dict(fields)
+    for typo, name in PRICER_ALIASES.items():
+        if fields.get(name) is None and typo in fields:
+            fields[name] = fields[typo]
+    return fields
+
+
+def cashflow_table(payload: Any) -> list[dict]:
+    """Filas completas de /cashflow como dicts (issue_date, payment_date, capital, interest_rate,
+    interest_amount, residual_value, cash_flow, adj_interest_amount, adj_capital).
+
+    Acepta la lista `data` de la API o la forma compacta {columns, rows}."""
+    if not isinstance(payload, dict):
+        return []
+    data = payload.get("data", payload.get("cashflow"))
+    if isinstance(data, dict) and "columns" in data:
+        cols = data["columns"]
+        data = [dict(zip(cols, row)) for row in data.get("rows", [])]
+    if not isinstance(data, list):
+        return []
+    rows = [r for r in data if isinstance(r, dict) and r.get("payment_date")]
+    return sorted(rows, key=lambda r: str(r["payment_date"]))
 
 
 def cashflow_rows(payload: dict) -> list[dict]:

@@ -1,4 +1,9 @@
-"""Valores de referencia (CER y A3500) desde el BCRA, con caché en disco y respaldo."""
+"""Valores de referencia con caché en disco y respaldo.
+
+- CER y A3500: BCRA.
+- TC de los dollar linked: por defecto el `tc_oficial` que usa la calculadora de Docta
+  (DL_FX_SOURCE=docta). Si Docta no respondió nunca, se usa el A3500 del BCRA.
+"""
 from __future__ import annotations
 
 import asyncio
@@ -32,6 +37,10 @@ class ReferenceService:
         self.cer_points: dict[date, float] = {settings.cer_fallback_date: settings.cer_fallback_value}
         self.fx_points: dict[date, float] = {settings.tc_fallback_date: settings.tc_fallback_value}
         self.status = RefStatus("respaldo", None, None)
+        # TC de Docta: (fecha de operación, valor) y cuándo se obtuvo.
+        self.docta_fx: tuple[date, float] | None = None
+        self.docta_fx_at: datetime | None = None
+        self.docta_fx_error: str | None = None
         self._load_cache()
         self._task: asyncio.Task | None = None
 
@@ -43,7 +52,12 @@ class ReferenceService:
             fx = {date.fromisoformat(k): float(v) for k, v in raw["fx"].items()}
             if cer and fx:
                 self.cer_points, self.fx_points = cer, fx
-                self.status = RefStatus("caché", datetime.fromisoformat(raw["fetched_at"]), None)
+                fetched = raw.get("fetched_at")
+                self.status = RefStatus("caché", datetime.fromisoformat(fetched) if fetched else None, None)
+            dfx = raw.get("docta_fx")
+            if dfx and dfx.get("value"):
+                self.docta_fx = (date.fromisoformat(dfx["date"]), float(dfx["value"]))
+                self.docta_fx_at = datetime.fromisoformat(dfx["fetched_at"]) if dfx.get("fetched_at") else None
         except FileNotFoundError:
             return
         except Exception as exc:  # noqa: BLE001
@@ -58,6 +72,13 @@ class ReferenceService:
                         "fetched_at": self.status.fetched_at.isoformat() if self.status.fetched_at else None,
                         "cer": {d.isoformat(): v for d, v in sorted(self.cer_points.items())},
                         "fx": {d.isoformat(): v for d, v in sorted(self.fx_points.items())},
+                        "docta_fx": {
+                            "date": self.docta_fx[0].isoformat(),
+                            "value": self.docta_fx[1],
+                            "fetched_at": self.docta_fx_at.isoformat() if self.docta_fx_at else None,
+                        }
+                        if self.docta_fx
+                        else None,
                     },
                     indent=1,
                 ),
@@ -103,6 +124,29 @@ class ReferenceService:
                 pass
             self._task = None
 
+    # ------------------------------------------------------------------ TC de Docta
+    def set_docta_fx(self, value: float, as_of: date) -> None:
+        """Guarda el tc_oficial de la calculadora de Docta (fecha = día de operación)."""
+        self.docta_fx = (as_of, float(value))
+        self.docta_fx_at = datetime.now(timezone.utc)
+        self.docta_fx_error = None
+        self._save_cache()
+
+    def set_docta_fx_error(self, error: str) -> None:
+        self.docta_fx_error = error
+
+    @property
+    def use_docta_fx(self) -> bool:
+        return self.s.dl_fx_source == "docta" and self.docta_fx is not None
+
+    def dl_fx(self) -> tuple[date, float, str]:
+        """TC de referencia de los dollar linked: (fecha, valor, fuente)."""
+        if self.use_docta_fx:
+            d, v = self.docta_fx  # type: ignore[misc]
+            return d, v, "Docta"
+        d, v = self.fx_last
+        return d, v, f"A3500 {self.status.source}"
+
     # ------------------------------------------------------------------ consultas
     @property
     def fx_last(self) -> tuple[date, float]:
@@ -122,20 +166,21 @@ class ReferenceService:
         trade = self.calendar.next_business_day(trade_date or now_ar().date())
         infl = self.s.default_cer_monthly_inflation if cer_monthly_inflation is None else cer_monthly_inflation
         dev = self.s.default_dl_monthly_devaluation if dl_monthly_devaluation is None else dl_monthly_devaluation
-        fx_date, fx_value = self.fx_last
+        fx_date, fx_value, fx_source = self.dl_fx()
         if tc_override:
-            fx_value, fx_date = tc_override, max(fx_date, trade)
+            fx_value, fx_date, fx_source = tc_override, max(fx_date, trade), "manual"
         return MarketContext(
             trade_date=trade,
             calendar=self.calendar,
             cer=self.cer_series(infl),
-            fx=FxProjection(spot=fx_value, spot_date=fx_date, monthly_devaluation=dev, source=self.status.source),
+            fx=FxProjection(spot=fx_value, spot_date=fx_date, monthly_devaluation=dev, source=fx_source),
         )
 
     def describe(self) -> dict:
         cer = self.cer_series(self.s.default_cer_monthly_inflation)
         today = now_ar().date()
         fx_date, fx_value = self.fx_last
+        dl_date, dl_value, dl_source = self.dl_fx()
         return {
             "source": self.status.source,
             "fetched_at": self.status.fetched_at.isoformat() if self.status.fetched_at else None,
@@ -148,4 +193,12 @@ class ReferenceService:
                 "implied_monthly": cer.implied_monthly_growth(30),
             },
             "a3500": {"value": fx_value, "date": fx_date.isoformat()},
+            "tc_dl": {
+                "value": dl_value,
+                "date": dl_date.isoformat(),
+                "source": dl_source,
+                "configured": self.s.dl_fx_source,
+                "fetched_at": self.docta_fx_at.isoformat() if dl_source == "Docta" and self.docta_fx_at else None,
+                "error": self.docta_fx_error,
+            },
         }

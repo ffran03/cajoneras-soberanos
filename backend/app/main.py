@@ -1,6 +1,7 @@
 """API FastAPI: cajoneras de bonos soberanos y rendimientos calculados desde las puntas."""
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 from contextlib import asynccontextmanager
@@ -27,6 +28,8 @@ from .providers.demo import DemoProvider
 from .providers.docta import DoctaClient
 from .providers.iol import IolProvider
 from .providers.primary import PrimaryProvider
+from .services.docta_catalog import DoctaCatalog
+from .services.docta_service import DoctaService
 from .services.market import MarketService, market_session, parse_hours
 from .services.reference import ReferenceService
 from .services.snapshot import SnapshotParams, build_snapshot
@@ -52,7 +55,15 @@ def load_calendar(path: Path) -> BusinessCalendar:
     )
 
 
-def load_instruments(settings: Settings) -> list[Instrument]:
+def curated_tickers(settings: Settings) -> set[str]:
+    """Tickers de instruments.json (también los deshabilitados): tienen prioridad sobre Docta."""
+    raw = json.loads(settings.instruments_file.read_text(encoding="utf-8"))
+    return {item["ticker"].upper() for item in raw["instruments"]}
+
+
+def load_instruments(settings: Settings, catalog: DoctaCatalog | None = None) -> list[Instrument]:
+    """instruments.json (con los flujos de Docta si confirman la estructura) más los instrumentos
+    del catálogo automático de Docta que no estén en ese archivo."""
     raw = json.loads(settings.instruments_file.read_text(encoding="utf-8"))
     overlay: dict = {}
     if settings.use_docta_flows and settings.docta_overlay_file.exists():
@@ -62,6 +73,12 @@ def load_instruments(settings: Settings) -> list[Instrument]:
         if item.get("enabled", True) is False:
             continue
         out.append(instrument_from_dict(item, overlay.get(item["ticker"].upper())))
+    if catalog is not None:
+        for item in catalog.definitions(exclude={item["ticker"].upper() for item in raw["instruments"]}):
+            try:
+                out.append(instrument_from_dict(item))
+            except (ValueError, KeyError) as exc:
+                log.warning("Catálogo de Docta: %s descartado (%s)", item.get("ticker"), exc)
     return out
 
 
@@ -72,6 +89,18 @@ class AppState:
     instruments: list[Instrument]
     reference: ReferenceService
     market: MarketService
+    catalog: DoctaCatalog | None = None
+    docta: DoctaService | None = None
+
+    def reload_instruments(self) -> None:
+        """Vuelve a armar la lista (p. ej. tras sumar instrumentos del catálogo de Docta)."""
+        self.instruments = load_instruments(self.settings, self.catalog)
+        if self.market is not None:
+            self.market.instruments = self.active_instruments()
+
+    def dl_tickers(self) -> list[str]:
+        """Dollar linked activos, del más corto al más largo (para pedir el TC a Docta)."""
+        return [i.ticker for i in sorted(self.active_instruments(), key=lambda i: i.maturity) if i.family == "DL"]
 
     def instrument(self, ticker: str) -> Instrument:
         for i in self.instruments:
@@ -146,10 +175,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         calendar = load_calendar(settings.holidays_file)
-        instruments = load_instruments(settings)
+        catalog = (
+            DoctaCatalog(
+                settings.docta_catalog_file,
+                refresh_hours=settings.docta_catalog_refresh_hours,
+                spacing=settings.docta_request_spacing_seconds,
+            )
+            if settings.use_docta_catalog
+            else None
+        )
+        instruments = load_instruments(settings, catalog)
         reference = ReferenceService(settings, calendar)
         provider = build_provider(settings, reference)
-        state = AppState(settings, calendar, instruments, reference, None)  # type: ignore[arg-type]
+        state = AppState(settings, calendar, instruments, reference, None, catalog)  # type: ignore[arg-type]
         market = MarketService(
             provider,
             state.active_instruments(),
@@ -166,9 +204,39 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         reference.start()
         market.start()
         log.info("Fuente de puntas: %s · %d instrumentos", provider.label, len(market.instruments))
+
+        boot: asyncio.Task | None = None
+        if settings.docta_configured:
+            state.docta = DoctaService(
+                settings,
+                reference,
+                catalog,
+                curated=curated_tickers(settings),
+                dl_tickers=state.dl_tickers,
+                on_catalog_change=state.reload_instruments,
+            )
+
+            async def docta_boot() -> None:
+                """TC y catálogo de Docta sin demorar el arranque. Si el catálogo suma
+                instrumentos, se piden sus puntas una vez (sigue siendo parte del arranque)."""
+                before = {i.ticker for i in market.instruments}
+                try:
+                    await state.docta.startup()
+                except Exception as exc:  # noqa: BLE001
+                    log.warning("Docta al arrancar: %s", exc)
+                if {i.ticker for i in market.instruments} - before:
+                    log.info("Docta sumó instrumentos: %d en total", len(market.instruments))
+                    await market.refresh_now()
+                state.docta.start()
+
+            boot = asyncio.create_task(docta_boot(), name="docta-boot")
         try:
             yield
         finally:
+            if boot is not None and not boot.done():
+                boot.cancel()
+            if state.docta is not None:
+                await state.docta.stop()
             await market.stop()
             await reference.stop()
 
@@ -209,6 +277,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "simulated": s.market.provider.simulated,
             },
             "docta_configured": settings.docta_configured,
+            "docta": s.docta.describe() if s.docta else None,
+            "instrument_count": len(s.market.instruments),
             "reference": s.reference.describe(),
         }
 
@@ -240,13 +310,36 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/api/refresh")
     async def refresh():
-        """Consulta la fuente de puntas en el momento (botón 'Actualizar puntas')."""
-        market = st().market
-        ok = await market.refresh_now()
+        """Consulta la fuente de puntas en el momento (botón 'Actualizar puntas').
+        También actualiza el TC de los dollar linked desde Docta."""
+        s = st()
+        market = s.market
+        if s.docta is not None:
+            ok, _ = await asyncio.gather(market.refresh_now(), s.docta.refresh_fx())
+        else:
+            ok = await market.refresh_now()
         return {
             "ok": ok,
             "error": market.status.last_error,
             "last_success": market.status.last_success.isoformat() if market.status.last_success else None,
+        }
+
+    @app.post("/api/docta/sync")
+    async def docta_sync(force: bool = False):
+        """Vuelve a pedir el catálogo de Docta (force=true: también los instrumentos ya guardados)."""
+        s = st()
+        if s.docta is None:
+            raise HTTPException(400, "Docta no está configurado (DOCTA_CLIENT_ID / DOCTA_CLIENT_SECRET)")
+        res = await s.docta.sync_catalog(force=force)
+        if res is None:
+            raise HTTPException(502, s.docta.catalog_error or "No se pudo sincronizar el catálogo de Docta")
+        return {
+            "summary": res.summary(),
+            "added": res.added,
+            "updated": res.updated,
+            "errors": res.errors,
+            "skipped": res.skipped,
+            "instrument_count": len(s.market.instruments),
         }
 
     @app.get("/api/instruments")

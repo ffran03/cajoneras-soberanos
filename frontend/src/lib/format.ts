@@ -56,6 +56,18 @@ export function date(iso: string | null | undefined): string {
   return `${d}/${m}/${y}`;
 }
 
+/** dd/mm/aa: para tablas angostas. */
+export function dateShort(iso: string | null | undefined): string {
+  if (!iso) return dash;
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  return `${d}/${m}/${y.slice(2)}`;
+}
+
+/** Saca el prefijo "Docta: " de los errores del backend (el contexto ya lo dice). */
+export function doctaError(msg: string | null | undefined): string {
+  return (msg ?? "").replace(/^Docta:\s*/, "");
+}
+
 export function time(iso: string | null | undefined): string {
   if (!iso) return dash;
   return new Date(iso).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });

@@ -1,21 +1,24 @@
 import { useState } from "react";
 import type { Theme } from "../hooks/useLocalStorage";
-import { curveMetric, midMetric } from "../lib/curve";
+import { curveMetric, metricOf, midMetric } from "../lib/curve";
 import * as f from "../lib/format";
-import type { Family, MetricKey, Row } from "../lib/types";
+import type { Family, MetricKey, Params, Row } from "../lib/types";
 import { YieldChart } from "./YieldChart";
 
 const SUBTITLE: Record<Family, string> = {
   FIXED: "LECAP, BONCAP y BONTE",
-  CER: "BONCER",
+  CER: "BONCER, LECER y bonos CER",
   DL: "Letras y bonos dollar linked",
 };
 
 const FAM_VAR: Record<Family, string> = { FIXED: "var(--fam-fixed)", CER: "var(--fam-cer)", DL: "var(--fam-dl)" };
 
+const SIDE_SHORT = { bid: "compra", ask: "venta", mid: "medio" } as const;
+
 interface Props {
   family: Family;
   rows: Row[];
+  params: Params;
   theme: Theme;
   dim: boolean;
   selected: string | null;
@@ -28,7 +31,9 @@ function metricNote(family: Family, metric: MetricKey): string {
   return metric === "tir_usd" ? "TIR en dólares" : "TNA proyectada en pesos (devaluación supuesta)";
 }
 
-export function CurveSection({ family, rows, theme, dim, selected, onSelect }: Props) {
+export function CurveSection({ family, rows, params, theme, dim, selected, onSelect }: Props) {
+  const adjOn = params.adj_pct !== 0;
+  const adjText = `${params.adj_pct > 0 ? "+" : ""}${f.num(params.adj_pct, 2)}% s/ ${SIDE_SHORT[params.adj_side]}`;
   const [dlMetric, setDlMetric] = useState<MetricKey>("tir_usd");
   const sorted = [...rows].sort((a, b) => a.days - b.days);
   const spanRatio = sorted.length ? Math.max(...sorted.map((r) => r.days)) / Math.max(1, Math.min(...sorted.map((r) => r.days))) : 1;
@@ -49,7 +54,7 @@ export function CurveSection({ family, rows, theme, dim, selected, onSelect }: P
           · {SUBTITLE[family]} · {metricNote(family, metric)}
         </span>
       </div>
-      <div className="family__grid">
+      <div className={`family__grid${adjOn ? " family__grid--adj" : ""}`}>
         <div className="panel chart-card">
           <div className="chart-card__bar">
             <div className="legend" aria-label="Referencias del gráfico">
@@ -111,12 +116,31 @@ export function CurveSection({ family, rows, theme, dim, selected, onSelect }: P
           )}
         </div>
         <div className="table-wrap">
-          <table className="table mini-table">
+          <table className={`table mini-table${adjOn ? " mini-table--adj" : ""}`}>
             <thead>
+              {adjOn && (
+                <tr className="table__groups">
+                  <th className="left" colSpan={3}>
+                    Punto medio
+                  </th>
+                  <th className="group-start" colSpan={2}>
+                    Oficón {adjText}
+                  </th>
+                  <th />
+                </tr>
+              )}
               <tr>
                 <th className="left">Ticker</th>
-                <th className="left">Vencimiento</th>
+                <th className="left">{adjOn ? "Vto." : "Vencimiento"}</th>
                 <th title={f.METRIC_HELP[metric]}>{label}</th>
+                {adjOn && (
+                  <>
+                    <th className="group-start" title="Precio de referencia × (1 + ajuste)">
+                      Precio aj.
+                    </th>
+                    <th title={`${label} al precio ajustado`}>{label} aj.</th>
+                  </>
+                )}
                 <th title="Spread compra − venta">Spread</th>
               </tr>
             </thead>
@@ -133,14 +157,20 @@ export function CurveSection({ family, rows, theme, dim, selected, onSelect }: P
                     <span className="ticker">{r.ticker}</span>
                     {family === "FIXED" && !r.zero_coupon && <span className="tag">TNA eq.</span>}
                   </td>
-                  <td className="left">{f.date(r.maturity)}</td>
+                  <td className="left">{adjOn ? f.dateShort(r.maturity) : f.date(r.maturity)}</td>
                   <td className="strong">{f.pct(midMetric(r, metric))}</td>
+                  {adjOn && (
+                    <>
+                      <td className="group-start">{f.price(r.adjusted?.price)}</td>
+                      <td className="strong adj-cell">{f.pct(metricOf(r.adjusted, metric))}</td>
+                    </>
+                  )}
                   <td className="muted">{f.bps(r.spread_bps)}</td>
                 </tr>
               ))}
               {!sorted.length && (
                 <tr>
-                  <td colSpan={4} className="left muted">
+                  <td colSpan={adjOn ? 6 : 4} className="left muted">
                     Sin instrumentos
                   </td>
                 </tr>

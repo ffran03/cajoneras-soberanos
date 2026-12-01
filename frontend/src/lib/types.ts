@@ -100,6 +100,15 @@ export interface Reference {
     implied_monthly: number | null;
   };
   a3500: { value: number; date: string };
+  /** TC de los dollar linked: el de la calculadora de Docta, o el A3500 si Docta no respondió. */
+  tc_dl: {
+    value: number;
+    date: string;
+    source: string;
+    configured: string;
+    fetched_at: string | null;
+    error: string | null;
+  };
 }
 
 export interface Snapshot {
@@ -132,6 +141,8 @@ export interface Snapshot {
     tc: number | null;
     tc_date: string | null;
     tc_overridden: boolean;
+    /** "Docta", "manual" o "A3500 …". */
+    tc_source: string | null;
   };
   instruments: Row[];
   curves: Record<Family, Partial<Record<MetricKey, CurveFit | null>>>;
@@ -146,6 +157,18 @@ export interface AppConfig {
   defaults: { target_nominal: number; adj_pct: number; adj_side: Side; cer_infl: number; dl_dev: number };
   source: { name: string; label: string; simulated: boolean };
   docta_configured: boolean;
+  docta: {
+    fx_source: string;
+    catalog: {
+      synced_at: string | null;
+      instruments: number;
+      unverified: number;
+      errors: Record<string, string>;
+      last_error: string | null;
+    } | null;
+    catalog_error: string | null;
+  } | null;
+  instrument_count: number;
   reference: Reference;
 }
 
