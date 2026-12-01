@@ -22,8 +22,10 @@ def client(tmp_path_factory):
         refresh_seconds=1,
         cache_dir=tmp,
         use_docta_flows=False,
+        use_docta_catalog=False,
         docta_client_id="",
         docta_client_secret="",
+        access_key="",  # independiente de la ACCESS_KEY que haya en backend/.env
         frontend_dist=tmp / "no-dist",
     )
     with TestClient(create_app(s)) as c:

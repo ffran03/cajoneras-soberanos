@@ -4,12 +4,14 @@ Aplicación web para ver las puntas de compra y venta (precio y cantidad) de los
 
 - **Tasa fija:** LECAP, BONCAP y BONTE. Rendimiento en TNA, o TIR para los bonos con cupón.
 - **CER:** BONCER. Rendimiento en TIR real.
-- **Dollar linked:** letras y bonos. TIR en dólares y TNA proyectada en pesos.
+- **Dollar linked:** letras y bonos. TIR en dólares y TNA proyectada en pesos, con el **tipo de cambio que usa la calculadora de Docta** (se actualiza solo).
+
+Los instrumentos salen de `instruments.json` (los 19 revisados a mano) más **todo el catálogo de tasa fija, CER y dollar linked de Docta**, que la app baja sola (ver [Catálogo automático](#catálogo-automático-de-docta)).
 
 Además permite:
 
 - Calcular el **rendimiento del volumen en caja**: el precio promedio de comprar o vender un nominal objetivo recorriendo las puntas.
-- Aplicar un **ajuste de oficón** (porcentaje sobre la compra, la venta o el punto medio) y ver cuánto cambia el rendimiento.
+- Aplicar un **ajuste de oficón** (porcentaje sobre la compra, la venta o el punto medio) y ver cuánto cambia el rendimiento. Se aplica mientras se escribe y se ve en las tres vistas: columnas *Precio aj.* y *aj.* en las tablas de **Curvas**, grupo *Oficón* en **Tabla**, "aj." en **Cajoneras** y el rombo en los gráficos.
 - Ver la **curva por familia** con ajuste logarítmico y una banda de ±1σ.
 - Usar **modo claro y oscuro**, con la marca de Facimex.
 
@@ -110,7 +112,7 @@ npm run dev        # http://localhost:5173
 
 ```bash
 cd backend
-.venv/Scripts/python -m pytest -q        # 86 tests
+.venv/Scripts/python -m pytest -q        # 104 tests
 cd ../frontend && npm run typecheck
 ```
 
@@ -160,12 +162,46 @@ Base `https://api.doctacapital.com.ar`, con OAuth2 *client credentials*. Las cre
 - **Resultado de la sincronización del 30/11/2026:**
   - **TY30P:** confirmado. Cupón 29,5% semestral y vencimiento **30/05/2030**.
   - **TZXD6, TZX27, TZXD7, TZX28:** flujos confirmados; el CER base sigue estimado.
-  - **LECAP y BONCAP:** el endpoint de flujos devuelve **100 por 100 VN sin el interés capitalizado**, así que no se usa. El valor final se dedujo de la **calculadora de Docta**: `VF = precio × (1 + TNA × días/365)` (por ejemplo, S29E7 = 111,684903).
+  - **LECAP y BONCAP:** el interés capitalizado no viene en `interest_amount` (que es 0) sino en `adj_interest_amount` y `cash_flow`: S29E7 = 111,684903 y T15E7 = 161,103773, iguales a los de `instruments.json` (revisado el 01/12/2026). El script de esta sección lee `interest_amount`, por eso esos flujos no se usan; el catálogo automático sí lee el campo correcto.
   - **TX28:** el endpoint de flujos calcula el interés sobre el 100% del VN aun después de las amortizaciones. La calculadora de Docta, en cambio, da un valor técnico idéntico al de nuestro cronograma (interés sobre saldo residual, 30/360), que es el que se usa.
 - **CER base:** sale del campo `cer_issue_date` de la calculadora de Docta. Por ejemplo, el TZX27 tiene 200,38801458912; el estimado era 271,44.
 - **Control cruzado:** a igual precio, nuestra TNA de la S29E7 y la TIR real del TZX27 coinciden con la calculadora de Docta con 0,00 pb de diferencia. El CER de referencia (16/11/2026: 871,325) también coincide.
   - **DL (D15E7, D29E7, D31M7, D10Y7, TZV27, TZV28, TZVD8):** confirmados. Pagan 100 USD por 100 VN al vencimiento.
 - **Validar:** en el detalle de cada bono, el botón *Comparar con la calculadora de Docta* llama a `GET /api/validate/{ticker}`. Envía nuestro precio sucio a la calculadora y muestra TIR, TNA, TEM y corridos lado a lado.
+
+### Catálogo automático de Docta
+
+Con credenciales de Docta, la app suma sola **todos** los instrumentos de tasa fija (`FIXED_RATE`), CER y dollar linked (`DOLLAR_LINKED`) del catálogo de Docta, además de los de `instruments.json` (que tienen prioridad para el mismo ticker).
+
+- **Cuándo:** al arrancar y cada `DOCTA_CATALOG_REFRESH_HOURS` (24 h). La lista se pide siempre (3 pedidos), pero los flujos solo se piden para los tickers nuevos, los que dieron error y los no verificados con más de 3 días. Se guarda en `app/data/instruments.catalog.json`.
+- **Pedidos:** 2 por instrumento nuevo (cashflow + calculadora), 3 si hace falta calibrar la capitalización. La primera vez son unos 60, espaciados 0,3 s.
+- **Render:** el disco se borra al reiniciar. Conviene bajar el catálogo en tu compu con `python -m app.scripts.sync_docta --catalogo` y subir `instruments.catalog.json` a GitHub: así cada arranque pide solo la lista.
+- **Forzar:** `POST /api/docta/sync?force=true`, o `--catalogo --forzar` en el script.
+
+Cómo se arma cada instrumento (`app/services/docta_catalog.py`):
+
+| Dato | De dónde sale |
+|---|---|
+| Amortización | `capital` del cashflow (por 100 VN). |
+| Interés, tasa fija | `adj_interest_amount` (en LECAP/BONCAP es VF − 100). |
+| Interés, CER y DL | `adj_interest_amount / coeficiente`. `interest_amount` calcula el cupón sobre el 100% del VN aun después de amortizar (TX28, DICP); el ajustado usa el saldo residual. |
+| CER base | `cer_issue_date` de la calculadora. |
+| VF de LECAP/BONCAP | `100 × (1 + TEM)^meses` (30/360 desde la emisión), que reproduce el `cash_flow` de Docta en S29E7 y T15E7. Si Docta informa otro valor, se usa el de la TEM y el bono queda con "!". |
+
+**Control:** con los flujos armados se calcula el precio a la TIR enviada a la calculadora y se compara con el precio de Docta. Si difieren más de 0,5%, el bono queda con "!" y la diferencia aparece en sus notas. La tolerancia cubre que Docta cuenta el plazo desde la concertación y la app desde la liquidación (un día de diferencia). La calculadora real devuelve algunos campos con erratas (`settlment_date`, `cer_settlment_date`, `accured_interest`); `pricer_fields` los copia con el nombre correcto.
+
+**Primera sincronización real (01/12/2026):** 26 instrumentos nuevos, 22 verificados contra la calculadora y 4 con "!" (los de abajo); 3 vencidos el 30/11 omitidos.
+
+**Casos encontrados el 01/12/2026:**
+- **S16F7 y S16L7** (LECAP recién emitidas): Docta informa un VF con interés simple anual (100,46 y 101,57). Con la TEM capitalizada dan 105,67 y 120,44: se usan estos y quedan con "!".
+- **TTD26** (dual): el cashflow paga 180,90 y la calculadora 100. Se usa el cashflow y queda con "!".
+- **DICP** (y en general Discount y Cuasipar): la calculadora aplica un factor de 1,2692 sobre los flujos del cashflow (la capitalización de intereses hasta 2013, que el cashflow no muestra). La app pide una segunda TIR y, si el factor es el mismo (1,26923 y 1,26907), lo aplica y el bono queda verificado.
+- **CUAP** (Cuasipar): la calculadora da precios mayores que los del cashflow, pero el factor no es fijo (1,27 a TIR 4%, 1,33 a 8%, 1,40 a 12%), así que no es solo la capitalización y no se calibra. Se usa el cashflow y queda con "!". DIP0, PAP0 y PARP sí quedaron verificados (DIP0 con el mismo factor que DICP).
+- **DICPD**: misma emisión que DICP en dólares; se omite.
+
+### TC de los dollar linked
+
+Por defecto (`DL_FX_SOURCE=docta`) los DL usan el **`tc_oficial` de la calculadora de Docta**: el mismo con el que Docta calcula la TIR en dólares (01/12/2026: 1.610). Se pide al arrancar, cada `DOCTA_FX_REFRESH_MINUTES` (60) y con **Actualizar puntas**, con una consulta a la calculadora. Si Docta no responde, se usa el último valor guardado y, si no hay ninguno, el A3500 del BCRA; la app muestra un aviso con el error. El campo *Tipo de cambio dollar linked* sigue aceptando un valor manual. Con `DL_FX_SOURCE=bcra` se vuelve al A3500.
 
 ### BCRA (CER y tipo de cambio)
 
@@ -224,7 +260,7 @@ Todo vive en `backend/app/finance/`, un módulo puro y testeado.
 
 **Detalle de dollar linked:**
 
-1. **TIR USD:** flujos en USD contra `precio sucio / TC de referencia`. El TC de referencia es el último A3500 del BCRA o un valor manual.
+1. **TIR USD:** flujos en USD contra `precio sucio / TC de referencia`. El TC de referencia es el `tc_oficial` de la calculadora de Docta (o el A3500 del BCRA si Docta nunca respondió, o un valor manual).
 2. **TNA proyectada en pesos:** se paga `USD × TC(pago − 3 hábiles)`, con el TC proyectado según la **devaluación mensual supuesta**.
 
 ---
@@ -238,7 +274,8 @@ Todos los porcentajes de los parámetros van en %.
 | `GET /api/snapshot?target_nominal&adj_pct&adj_side=bid\|ask\|mid&cer_infl&dl_dev&tc` | Puntas, rendimientos por punta, volumen en caja, ajuste, curvas, estado de la fuente y referencias. |
 | `GET /api/config` | Valores por defecto, fuente, aviso y referencias. |
 | `GET /api/instruments`, `GET /api/instruments/{ticker}` | Términos y cronograma de flujos. |
-| `POST /api/refresh` | Fuerza un refresco de puntas. |
+| `POST /api/refresh` | Fuerza un refresco de puntas y del TC de Docta. |
+| `POST /api/docta/sync?force=false` | Vuelve a pedir el catálogo de Docta (con `force=true`, también los instrumentos ya guardados). |
 | `GET /api/validate/{ticker}?side=mid` | Comparación con la calculadora de Docta (requiere credenciales). |
 | `GET /api/health` | Estado del servicio. |
 
@@ -286,7 +323,8 @@ Hay más tests sobre el calendario, el ida y vuelta precio↔TIR en las tres fam
 
 ## Limitaciones y puntos a confirmar
 
-- **Términos:** los 19 instrumentos están verificados con Docta (flujos y calculadora, 30/11/2026). Las fechas de emisión de las LECAP y BONCAP siguen estimadas, pero solo afectan el valor técnico que se muestra, no los rendimientos. La imagen de referencia muestra **TY30P con vencimiento el 31/05/2027**; Docta confirma que vence el 30/05/2030. No se incluyó **TMVE8D** porque no se pudieron identificar sus términos.
+- **Más instrumentos, más pedidos a IOL:** cada "Actualizar puntas" pide un libro por ticker; con el catálogo completo son unos 45 en lugar de 19. Los tickers que IOL no tiene aparecen "sin puntas".
+- **Términos:** los 19 instrumentos de `instruments.json` están verificados con Docta (flujos y calculadora, 30/11/2026). Las fechas de emisión de las LECAP y BONCAP siguen estimadas, pero solo afectan el valor técnico que se muestra, no los rendimientos. La imagen de referencia muestra **TY30P con vencimiento el 31/05/2027**; Docta confirma que vence el 30/05/2030. No se incluyó **TMVE8D** porque no se pudieron identificar sus términos.
 - **IOL y D29E7:** IOL responde 404 para D29E7 en BCBA T1, así que ese bono aparece "sin puntas".
 - **IOL:** cantidad de niveles, unidad de `size` y `price`, y límites de pedidos no documentados (ver arriba).
 - **Primary:** falta confirmar el sufijo de símbolo para T+1 y la URL de producción del ALyC. La profundidad máxima disponible depende del permiso de market data de cada usuario.

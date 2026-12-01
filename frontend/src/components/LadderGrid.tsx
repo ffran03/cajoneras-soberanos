@@ -1,14 +1,16 @@
 import * as f from "../lib/format";
-import type { Row } from "../lib/types";
+import type { Params, Row } from "../lib/types";
 import { OrderBookLadder } from "./OrderBookLadder";
 
 interface Props {
   rows: Row[];
-  target: number;
+  params: Params;
   onSelect: (t: string) => void;
 }
 
-export function LadderGrid({ rows, target, onSelect }: Props) {
+export function LadderGrid({ rows, params, onSelect }: Props) {
+  const target = params.target_nominal;
+  const adjOn = params.adj_pct !== 0;
   if (!rows.length) {
     return (
       <div className="panel empty-state" style={{ marginTop: 16 }}>
@@ -43,6 +45,12 @@ export function LadderGrid({ rows, target, onSelect }: Props) {
               </span>
               <span className="ladder-card__yield num">
                 {metric} <strong>{f.pct(r.bid?.primary)}</strong> / <strong>{f.pct(r.ask?.primary)}</strong>
+                {adjOn && r.adjusted && (
+                  <span className="adj-cell" title={`Precio ajustado ${f.price(r.adjusted.price)}`}>
+                    {" "}
+                    · aj. <strong>{f.pct(r.adjusted.primary)}</strong>
+                  </span>
+                )}
               </span>
             </div>
             <OrderBookLadder row={r} target={target} compact />

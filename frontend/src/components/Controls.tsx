@@ -12,7 +12,20 @@ const SIDES: { key: Side; label: string }[] = [
 
 const fmtVN = (v: number) => f.vnFull(v);
 const fmtPct = (v: number) => f.num(v, 2);
+const fmtAdj = (v: number) => (v > 0 ? "+" : "") + fmtPct(v);
 const fmtTc = (v: number) => f.num(v, 2);
+
+function tcHint(manual: number | null, ref: Reference | null): string {
+  const docta = ref?.tc_dl?.configured === "docta";
+  if (manual) return `Valor manual · vacío para usar ${docta ? "el de Docta" : "el A3500 del BCRA"}`;
+  if (!ref) return "Tipo de cambio de referencia";
+  const tc = ref.tc_dl;
+  if (tc?.source === "Docta") {
+    return `El que usa la calculadora de Docta (${f.date(tc.date)})${tc.error ? " · no se pudo actualizar" : " · se actualiza solo"}`;
+  }
+  const base = `A3500 BCRA del ${f.date(ref.a3500.date)}`;
+  return docta ? `${base} · Docta no respondió${tc?.error ? `: ${f.doctaError(tc.error)}` : ""}` : base;
+}
 
 interface Scenario {
   name: string;
@@ -64,10 +77,11 @@ export function Controls({ params, onChange, defaults, reference }: Props) {
             id="p-adj"
             value={params.adj_pct}
             onChange={(v) => set("adj_pct", v ?? 0)}
-            format={(v) => (v > 0 ? "+" : "") + fmtPct(v)}
+            format={fmtAdj}
             min={-50}
             max={50}
             className="input--s"
+            live
           />
           <span className="unit">% sobre</span>
           <div className="segmented" role="group" aria-label="Precio de referencia del ajuste">
@@ -83,7 +97,9 @@ export function Controls({ params, onChange, defaults, reference }: Props) {
             ))}
           </div>
         </div>
-        <span className="field__hint">Precio ajustado = referencia × (1 + %). +0,50 sube el precio</span>
+        <span className="field__hint">
+          Precio ajustado = referencia × (1 + %). +0,20 sube el precio 0,20%. Se ve en las tablas y en el gráfico (rombo)
+        </span>
       </div>
 
       <span className="controls__divider" aria-hidden />
@@ -101,6 +117,7 @@ export function Controls({ params, onChange, defaults, reference }: Props) {
             min={-20}
             max={100}
             className="input--s"
+            live
           />
           <span className="unit">%</span>
         </div>
@@ -122,6 +139,7 @@ export function Controls({ params, onChange, defaults, reference }: Props) {
             min={-20}
             max={100}
             className="input--s"
+            live
           />
           <span className="unit">%</span>
         </div>
@@ -130,7 +148,7 @@ export function Controls({ params, onChange, defaults, reference }: Props) {
 
       <div className="field">
         <label className="field__label" htmlFor="p-tc">
-          Tipo de cambio de referencia
+          Tipo de cambio dollar linked
         </label>
         <div className="field__row">
           <NumberInput
@@ -140,16 +158,12 @@ export function Controls({ params, onChange, defaults, reference }: Props) {
             format={fmtTc}
             min={0.0001}
             allowEmpty
-            placeholder={reference ? f.num(reference.a3500.value, 2) : "A3500"}
+            placeholder={reference ? f.num(reference.tc_dl?.value ?? reference.a3500.value, 2) : "TC"}
           />
           <span className="unit">$/USD</span>
         </div>
-        <span className="field__hint">
-          {params.tc
-            ? "Valor manual · vacío para usar el BCRA"
-            : reference
-              ? `A3500 BCRA del ${f.date(reference.a3500.date)}`
-              : "A3500 del BCRA"}
+        <span className="field__hint" title={reference?.tc_dl?.error ?? undefined}>
+          {tcHint(params.tc, reference)}
         </span>
       </div>
 

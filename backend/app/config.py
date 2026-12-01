@@ -101,6 +101,13 @@ class Settings:
         default_factory=lambda: _codes("DOCTA_SETTLEMENT_CODES", "0:C.I,1:24hs,2:48hs")
     )
     use_docta_flows: bool = field(default_factory=lambda: _bool("USE_DOCTA_FLOWS", True))
+    # Catálogo automático: suma todos los instrumentos de tasa fija, CER y dollar linked de Docta.
+    use_docta_catalog: bool = field(default_factory=lambda: _bool("USE_DOCTA_CATALOG", True))
+    docta_catalog_refresh_hours: float = field(default_factory=lambda: _float("DOCTA_CATALOG_REFRESH_HOURS", 24.0))
+    docta_request_spacing_seconds: float = field(default_factory=lambda: _float("DOCTA_REQUEST_SPACING_SECONDS", 0.3))
+    # TC de los dollar linked: "docta" = el tc_oficial de la calculadora de Docta; "bcra" = A3500.
+    dl_fx_source: str = field(default_factory=lambda: _env("DL_FX_SOURCE", "docta").lower())
+    docta_fx_refresh_minutes: float = field(default_factory=lambda: _float("DOCTA_FX_REFRESH_MINUTES", 60.0))
 
     bcra_base_url: str = field(default_factory=lambda: _env("BCRA_BASE_URL", "https://api.bcra.gob.ar/estadisticas/v4.0"))
     bcra_cer_id: int = field(default_factory=lambda: _int("BCRA_CER_VARIABLE_ID", 30))
@@ -119,6 +126,9 @@ class Settings:
 
     instruments_file: Path = field(default_factory=lambda: _path("INSTRUMENTS_FILE", "app/data/instruments.json"))
     docta_overlay_file: Path = field(default_factory=lambda: _path("DOCTA_OVERLAY_FILE", "app/data/instruments.docta.json"))
+    docta_catalog_file: Path = field(
+        default_factory=lambda: _path("DOCTA_CATALOG_FILE", "app/data/instruments.catalog.json")
+    )
     holidays_file: Path = field(default_factory=lambda: _path("HOLIDAYS_FILE", "app/data/holidays_ar.json"))
     cache_dir: Path = field(default_factory=lambda: _path("CACHE_DIR", "app/data/cache"))
     frontend_dist: Path = field(default_factory=lambda: _path("FRONTEND_DIST", "../frontend/dist"))

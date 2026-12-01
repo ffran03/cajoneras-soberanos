@@ -518,8 +518,14 @@ select {
   align-items: start;
 }
 
+/* Con ajuste de oficón la tabla tiene dos columnas más: se le da más ancho. */
+.family__grid--adj {
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+}
+
 @media (max-width: 1100px) {
-  .family__grid {
+  .family__grid,
+  .family__grid--adj {
     grid-template-columns: 1fr;
   }
 }
@@ -764,6 +770,18 @@ select {
 .mini-table td:first-child,
 .mini-table th:first-child {
   text-align: left;
+}
+
+/* Con ajuste de oficón la tabla suma dos columnas: menos aire para que entre al lado del gráfico. */
+.mini-table--adj td,
+.mini-table--adj th {
+  padding: 8px 8px;
+}
+
+/* Valores al precio ajustado: mismo color que el rombo del gráfico. */
+.adj-cell,
+.adj-cell strong {
+  color: var(--ajustado);
 }
 
 /* ------------------------------------------------------------------ cajonera */

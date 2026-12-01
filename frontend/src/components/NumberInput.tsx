@@ -23,19 +23,47 @@ interface Props {
   placeholder?: string;
   className?: string;
   describedBy?: string;
+  /** Aplica el valor mientras se escribe (con una pausa corta), sin esperar Enter ni salir del campo. */
+  live?: boolean;
 }
 
-/** Campo numérico: se edita como texto y se confirma con Enter o al salir del campo. */
+const LIVE_DELAY_MS = 400;
+
+/** Campo numérico: se edita como texto y se confirma con Enter o al salir del campo
+ * (o mientras se escribe, con `live`). */
 export function NumberInput(p: Props) {
   const [text, setText] = useState(p.value == null ? "" : p.format(p.value));
   const [invalid, setInvalid] = useState(false);
   const focused = useRef(false);
+  const timer = useRef<number | null>(null);
 
   useEffect(() => {
     if (!focused.current) setText(p.value == null ? "" : p.format(p.value));
   }, [p.value, p.format]);
 
+  useEffect(() => () => clearTimer(), []);
+
+  function clearTimer() {
+    if (timer.current != null) window.clearTimeout(timer.current);
+    timer.current = null;
+  }
+
+  const inRange = (n: number) => (p.min == null || n >= p.min) && (p.max == null || n <= p.max);
+
+  function scheduleLive(raw: string) {
+    if (!p.live) return;
+    clearTimer();
+    timer.current = window.setTimeout(() => {
+      timer.current = null;
+      const n = parseNumber(raw);
+      if (n == null || !inRange(n)) return; // valor a medio escribir: se valida al confirmar
+      setInvalid(false);
+      if (n !== p.value) p.onChange(n);
+    }, LIVE_DELAY_MS);
+  }
+
   function commit() {
+    clearTimer();
     const n = parseNumber(text);
     if (n == null) {
       if (p.allowEmpty) {
@@ -46,7 +74,7 @@ export function NumberInput(p: Props) {
       setInvalid(true);
       return;
     }
-    if ((p.min != null && n < p.min) || (p.max != null && n > p.max)) {
+    if (!inRange(n)) {
       setInvalid(true);
       return;
     }
@@ -69,10 +97,16 @@ export function NumberInput(p: Props) {
         focused.current = false;
         commit();
       }}
-      onChange={(e) => setText(e.target.value)}
+      onChange={(e) => {
+        setText(e.target.value);
+        scheduleLive(e.target.value);
+      }}
       onKeyDown={(e) => {
         if (e.key === "Enter") commit();
-        if (e.key === "Escape") setText(p.value == null ? "" : p.format(p.value));
+        if (e.key === "Escape") {
+          clearTimer();
+          setText(p.value == null ? "" : p.format(p.value));
+        }
       }}
     />
   );

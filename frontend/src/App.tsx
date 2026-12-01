@@ -153,6 +153,19 @@ export default function App() {
           </div>
         )}
 
+        {reference?.tc_dl?.configured === "docta" && reference.tc_dl.error && (
+          <div className="banner banner--stale" role="alert">
+            <strong>Docta no responde.</strong>
+            <span>
+              {f.doctaError(reference.tc_dl.error)}.{" "}
+              {reference.tc_dl.source === "Docta"
+                ? `Se usa el último TC de Docta (${f.date(reference.tc_dl.date)})`
+                : "Los dollar linked usan el A3500 del BCRA"}{" "}
+              y los instrumentos ya guardados. Revisá DOCTA_CLIENT_ID y DOCTA_CLIENT_SECRET (ver README).
+            </span>
+          </div>
+        )}
+
         <Controls params={params} onChange={setParams} defaults={defaults} reference={reference} />
         <Filters value={filters} onChange={setFilters} />
 
@@ -171,9 +184,12 @@ export default function App() {
           ))}
           {data && (
             <span className="tabs__meta num">
-              Concertación {f.date(data.trade_date)} · CER {f.num(reference?.cer.today, 4)} · A3500{" "}
+              Concertación {f.date(data.trade_date)} · CER {f.num(reference?.cer.today, 4)} · TC DL{" "}
               {f.num(data.params.tc, 2)}
-              {data.params.tc_overridden ? " (manual)" : ` (${f.date(data.params.tc_date)})`}
+              {data.params.tc_overridden
+                ? " (manual)"
+                : ` (${data.params.tc_source ?? "A3500"} ${f.date(data.params.tc_date)})`}
+              {" "}· {data.instruments.length} instrumentos
             </span>
           )}
         </div>
@@ -195,6 +211,7 @@ export default function App() {
                   key={fam}
                   family={fam}
                   rows={rows.filter((r) => r.family === fam)}
+                  params={params}
                   theme={theme}
                   dim={snap.loading && !data}
                   selected={selected}
@@ -212,7 +229,7 @@ export default function App() {
                 </p>
               </div>
             )}
-            {tab === "cajoneras" && <LadderGrid rows={rows} target={params.target_nominal} onSelect={setSelected} />}
+            {tab === "cajoneras" && <LadderGrid rows={rows} params={params} onSelect={setSelected} />}
           </div>
         )}
       </main>
@@ -222,7 +239,8 @@ export default function App() {
         {data?.feed.usage
           ? ` (${f.num(data.feed.usage.calls, 0)} de ${f.num(data.feed.usage.free_calls_month, 0)} llamadas bonificadas este mes)`
           : ""}
-        . Índices: BCRA (CER, A3500). Términos de instrumentos: Docta.
+        . Índices: BCRA (CER){reference?.tc_dl?.source === "Docta" ? ", Docta (TC dollar linked)" : ", BCRA (A3500)"}.
+        Términos de instrumentos: Docta.
       </footer>
 
       {selectedRow && (
