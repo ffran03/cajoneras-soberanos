@@ -120,9 +120,7 @@ export function CurveSection({ family, rows, params, theme, dim, selected, onSel
             <thead>
               {adjOn && (
                 <tr className="table__groups">
-                  <th className="left" colSpan={3}>
-                    Punto medio
-                  </th>
+                  <th className="left" colSpan={2} />
                   <th className="group-start" colSpan={2}>
                     Oficón {adjText}
                   </th>
@@ -132,15 +130,12 @@ export function CurveSection({ family, rows, params, theme, dim, selected, onSel
               <tr>
                 <th className="left">Ticker</th>
                 <th className="left">{adjOn ? "Vto." : "Vencimiento"}</th>
-                <th title={f.METRIC_HELP[metric]}>{label}</th>
                 {adjOn && (
-                  <>
-                    <th className="group-start" title="Precio de referencia × (1 + ajuste)">
-                      Precio aj.
-                    </th>
-                    <th title={`${label} al precio ajustado`}>{label} aj.</th>
-                  </>
+                  <th className="group-start" title="Precio de referencia × (1 + ajuste)">
+                    Precio aj.
+                  </th>
                 )}
+                <th title={adjOn ? `${label} al precio ajustado (${adjText})` : f.METRIC_HELP[metric]}>{label}</th>
                 <th title="Spread compra − venta">Spread</th>
               </tr>
             </thead>
@@ -158,19 +153,20 @@ export function CurveSection({ family, rows, params, theme, dim, selected, onSel
                     {family === "FIXED" && !r.zero_coupon && <span className="tag">TNA eq.</span>}
                   </td>
                   <td className="left">{adjOn ? f.dateShort(r.maturity) : f.date(r.maturity)}</td>
-                  <td className="strong">{f.pct(midMetric(r, metric))}</td>
-                  {adjOn && (
+                  {adjOn ? (
                     <>
                       <td className="group-start">{f.price(r.adjusted?.price)}</td>
                       <td className="strong adj-cell">{f.pct(metricOf(r.adjusted, metric))}</td>
                     </>
+                  ) : (
+                    <td className="strong">{f.pct(midMetric(r, metric))}</td>
                   )}
                   <td className="muted">{f.bps(r.spread_bps)}</td>
                 </tr>
               ))}
               {!sorted.length && (
                 <tr>
-                  <td colSpan={adjOn ? 6 : 4} className="left muted">
+                  <td colSpan={adjOn ? 5 : 4} className="left muted">
                     Sin instrumentos
                   </td>
                 </tr>
